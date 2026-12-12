@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapunzel Hair ICE Extension</title>
+<meta name="claude:search" content="Landing page for Rapunzel Hair, a cold invisible hair extension studio in Brooklyn run by Elen. Visitors see before and after sliders, volume packages with prices, how the ICE method works, FAQ, and a short form to book a free consultation. Navy, gold and ivory with elegant serif type. Available in English and Russian.">
+<meta name="description" content="Cold invisible hair extensions in Brooklyn, NY. ICE capsules, no heat on your hair, 100% Slavic hair, 3–4 months of wear. Book a free consultation with Elen at Sheepshead Bay.">
+<meta name="keywords" content="hair extensions Brooklyn, cold hair extensions NYC, invisible hair extensions Sheepshead Bay, ICE hair extensions, наращивание волос Бруклин, холодное наращивание волос Нью-Йорк">
+<link rel="canonical" href="https://www.example.com/">
+<meta property="og:title" content="Rapunzel Hair · ICE Extension | Invisible hair extensions in Brooklyn">
+<meta property="og:description" content="Cold application, invisible capsules, 100% Slavic hair. Book a free consultation with Elen.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["HairSalon", "LocalBusiness"],
+  "name": "Rapunzel Hair · ICE Extension (Hair by Elen)",
+  "description": "Cold invisible hair extensions on ICE capsules with 100% Slavic hair. Hair and makeup services in Brooklyn, NY.",
+  "url": "https://www.example.com/",
+  "telephone": "[PHONE]",
+  "image": "https://www.example.com/images/og.jpg",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1414 Sheepshead Bay Rd, Unit 105",
+    "addressLocality": "Brooklyn",
+    "addressRegion": "NY",
+    "postalCode": "[ZIP]",
+    "addressCountry": "US"
+  },
+  "areaServed": ["Brooklyn", "Sheepshead Bay", "New York City"],
+  "knowsLanguage": ["en", "ru"],
+  "sameAs": [
+    "https://instagram.com/rapunzel.iceextension",
+    "https://instagram.com/belousovastyle.nyc"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Will my extensions show?","acceptedAnswer":{"@type":"Answer","text":"ICE capsules are small, flat and color-matched to your hair, so they blend in. Elen places each one by hand and matches color and texture during your consultation."}},
+    {"@type":"Question","name":"Does it damage my hair?","acceptedAnswer":{"@type":"Answer","text":"The ICE method is cold application. No heat touches your hair. With correct care and timely move-ups, your own hair stays healthy."}},
+    {"@type":"Question","name":"How long do ICE extensions last?","acceptedAnswer":{"@type":"Answer","text":"Results last 3–4 months, then the hair is moved up or removed."}}
+  ]
+}
+</script>
+
+<style>
+/* Layout idea: asymmetric editorial sections on ivory and navy bands, left-aligned copy, one gold "strand" line scrolling down the left edge. */
+:root{
+  --navy:#0F1B3D;
+  --navy-2:#182650;
+  --gold:#C9A86A;
+  --gold-deep:#9A7B3E;
+  --ivory:#F7F2EA;
+  --ivory-2:#EFE7DA;
+  --ink:#1A2340;
+  --muted:#5B6381;
+  --display:"Cormorant Garamond","Playfair Display",Georgia,serif;
+  --body:"Manrope","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gutter:clamp(18px,5vw,56px);
+  --max:1180px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{background:var(--ivory);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;overflow-x:hidden;padding-bottom:84px}
+img,svg,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.06;text-wrap:balance;letter-spacing:-.005em}
+h1{font-size:clamp(46px,9vw,92px)}
+h2{font-size:clamp(34px,5.6vw,58px)}
+h3{font-size:clamp(23px,3vw,30px);line-height:1.15}
+em{font-style:italic;font-weight:400}
+p{max-width:62ch}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+section{padding-block:clamp(64px,10vw,120px);position:relative}
+.dark{background:var(--navy);color:var(--ivory)}
+.dark p{color:rgba(247,242,234,.82)}
+.alt{background:var(--ivory-2)}
+.rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent);border:0;width:96px;margin:22px 0}
+.lede{font-size:clamp(17px,2.2vw,20px);color:var(--muted)}
+.dark .lede{color:rgba(247,242,234,.78)}
+.sec-head{display:grid;gap:6px;margin-bottom:clamp(32px,5vw,56px);max-width:760px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font:600 15px/1 var(--body);letter-spacing:.02em;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s,background .25s,color .25s,border-color .25s}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:#d8b97c;transform:translateY(-2px)}
+.btn-line{border-color:var(--gold);color:var(--ivory);background:transparent}
+.btn-line:hover{background:rgba(201,168,106,.14)}
+.btn-navy{background:var(--navy);color:var(--ivory)}
+.btn-navy:hover{background:var(--navy-2);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--navy);color:var(--navy)}
+.btn-ghost:hover{background:var(--navy);color:var(--ivory)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.section-cta{margin-top:clamp(32px,5vw,52px);display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px}
+.section-cta span{font-family:var(--display);font-style:italic;font-size:22px;color:var(--muted)}
+.dark .section-cta span{color:rgba(247,242,234,.8)}
+
+/* strand: gold line that grows with scroll */
+.strand{position:fixed;left:0;top:0;width:3px;height:100%;z-index:60;pointer-events:none;background:transparent}
+.strand i{display:block;width:100%;height:0;background:linear-gradient(var(--gold),var(--gold-deep));box-shadow:0 0 10px rgba(201,168,106,.55)}
+
+/* header */
+header.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+header.top.solid{background:rgba(15,27,61,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(201,168,106,.35)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ivory)}
+.brand svg{width:42px;height:42px;flex:none}
+.brand b{font:500 18px/1.1 var(--display);letter-spacing:.14em;display:block}
+.brand small{font:500 10px/1.2 var(--body);letter-spacing:.2em;color:var(--gold);display:block}
+.nav-links{display:none;gap:26px;font-size:14px}
+.nav-links a{color:rgba(247,242,234,.85);text-decoration:none}
+.nav-links a:hover{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.lang{display:flex;border:1px solid rgba(201,168,106,.6);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--ivory);font:600 12px var(--body);padding:8px 12px;cursor:pointer;letter-spacing:.08em}
+.lang button[aria-pressed="true"]{background:var(--gold);color:var(--navy)}
+.nav .btn{min-height:42px;padding:0 20px;font-size:13px;display:none}
+@media(min-width:900px){.nav-links{display:flex}.nav .btn{display:inline-flex}}
+
+/* hero */
+.hero{background:var(--navy);color:var(--ivory);min-height:min(100svh,860px);display:flex;align-items:center;padding-top:110px;padding-bottom:70px;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-2}
+.hero-media video{width:100%;height:100%;object-fit:cover;object-position:70% center}
+.ph-video{position:absolute;inset:0;background:
+  radial-gradient(ellipse 28% 62% at 76% 52%,rgba(201,168,106,.55),transparent 70%),
+  radial-gradient(ellipse 40% 80% at 80% 60%,#6b5436 0%,transparent 70%),
+  linear-gradient(160deg,#1b2a57,#0F1B3D 60%)}
+.ph-video span{position:absolute;right:var(--gutter);bottom:24px;max-width:300px;font-size:12px;line-height:1.45;color:rgba(247,242,234,.65);text-align:right;border:1px dashed rgba(201,168,106,.55);padding:10px 14px;border-radius:10px}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,27,61,.94) 0%,rgba(15,27,61,.78) 45%,rgba(15,27,61,.25) 100%)}
+@media(max-width:700px){.hero::after{background:linear-gradient(180deg,rgba(15,27,61,.55),rgba(15,27,61,.9))}.ph-video span{display:none}}
+.hero h1{max-width:14ch}
+.hero h1 em{color:var(--gold)}
+.hero p.sub{margin-top:24px;font-size:clamp(16px,2vw,19px);max-width:46ch;color:rgba(247,242,234,.86)}
+.hero .offer{display:inline-block;margin-top:26px;border:1px solid var(--gold);color:var(--gold);padding:8px 18px;border-radius:999px;font-size:14px}
+
+/* trust strip */
+.trust{background:var(--gold);color:var(--navy);padding-block:0}
+.trust ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr)}
+.trust li{padding:22px 14px;font:500 clamp(18px,2.4vw,22px)/1.2 var(--display);display:flex;align-items:center;gap:12px;border-left:1px solid rgba(15,27,61,.25)}
+.trust li:first-child,.trust li:nth-child(3){border-left:0}
+.trust svg{width:26px;height:26px;flex:none;stroke:var(--navy);fill:none;stroke-width:1.4}
+@media(min-width:800px){.trust ul{grid-template-columns:repeat(4,1fr)}.trust li:nth-child(3){border-left:1px solid rgba(15,27,61,.25)}}
+
+/* before/after */
+.ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.ba-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);padding-bottom:10px;scrollbar-width:thin}.ba{flex:0 0 82%;scroll-snap-align:center;min-width:0}}
+.ba figure{display:grid;gap:12px}
+.ba-frame{--pos:50%;position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#222;user-select:none;touch-action:pan-y}
+.ba-layer{position:absolute;inset:0;display:flex;align-items:flex-end;padding:16px;font-size:12px;line-height:1.4;color:rgba(255,255,255,.85)}
+.ba-layer small{background:rgba(15,27,61,.6);padding:6px 10px;border-radius:6px;max-width:80%}
+.ba-after{background:radial-gradient(ellipse 55% 85% at 50% 60%,rgba(201,168,106,.75),transparent 70%),linear-gradient(170deg,#4a3a2a,#8c6f47 55%,#d9bf8d)}
+.ba-before{background:radial-gradient(ellipse 40% 55% at 50% 40%,rgba(255,255,255,.18),transparent 70%),linear-gradient(170deg,#3a3d4a,#5e6270 60%,#7c8090);clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-before small{margin-right:auto}
+.ba-after{justify-content:flex-end}
+.ba-tag{position:absolute;top:14px;z-index:2;font:600 11px var(--body);letter-spacing:.12em;background:rgba(15,27,61,.75);color:var(--ivory);padding:5px 10px;border-radius:999px}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px;background:var(--gold);color:var(--navy)}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:var(--ivory);z-index:3;transform:translateX(-1px);pointer-events:none}
+.ba-handle::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;background:var(--navy);border:1.5px solid var(--gold);box-shadow:0 4px 16px rgba(0,0,0,.35);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A86A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E");background-size:24px;background-position:center;background-repeat:no-repeat}
+.ba-frame input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+.ba-frame:focus-within .ba-handle::after{outline:2px solid var(--gold);outline-offset:3px}
+.ba figcaption{font-size:14px;color:rgba(247,242,234,.75)}
+.ba figcaption b{display:block;font:500 20px var(--display);color:var(--ivory)}
+.swipe-hint{font-size:13px;color:rgba(247,242,234,.6);margin-top:14px}
+
+/* why */
+.why-grid{display:grid;gap:clamp(32px,6vw,72px)}
+.why-grid>*,.final-grid>*,.about>*{min-width:0}
+@media(min-width:900px){.why-grid{grid-template-columns:1fr 1.05fr;align-items:start}}
+.points{display:grid;gap:26px;margin-top:32px}
+.points div{padding-left:22px;border-left:1px solid var(--gold)}
+.points h3{margin-bottom:4px}
+.points p{color:var(--muted);font-size:16px}
+.magic{font-family:var(--display);font-style:italic;font-size:clamp(24px,3.2vw,34px);line-height:1.25;color:var(--navy);margin-top:34px;max-width:24ch}
+.tbl-wrap{overflow-x:auto;border:1px solid rgba(15,27,61,.15);border-radius:6px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
+th,td{padding:15px 16px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(15,27,61,.1)}
+thead th{font:500 20px var(--display);background:var(--ivory-2)}
+thead th.ice{background:var(--navy);color:var(--gold)}
+td.ice{background:rgba(201,168,106,.14);font-weight:600;color:var(--navy)}
+tbody th{font-weight:600;color:var(--muted);font-size:14px;width:28%}
+tr:last-child th,tr:last-child td{border-bottom:0}
+.tbl-note{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* volume */
+.vol-grid{display:grid;gap:22px}
+@media(min-width:900px){.vol-grid{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+.vol{background:#fff;border:1px solid rgba(15,27,61,.12);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.vol.pop{border-color:var(--gold);box-shadow:0 18px 50px -20px rgba(15,27,61,.45)}
+.vol .badge{position:absolute;top:14px;left:14px;background:var(--gold);color:var(--navy);font:700 12px var(--body);padding:5px 12px;border-radius:999px;z-index:2}
+.ph{position:relative;background:linear-gradient(160deg,#d8cdb9,#b59d78);display:grid;place-items:center;text-align:center;padding:16px;color:rgba(15,27,61,.75);font-size:12px;line-height:1.4;border:1px dashed rgba(15,27,61,.35)}
+.ph-vol{aspect-ratio:4/3;border-width:0 0 1px 0}
+.vol-body{padding:26px;display:flex;flex-direction:column;gap:14px;flex:1}
+.vol-body .who{color:var(--muted);font-size:15px}
+.spec{list-style:none;display:grid;gap:8px;font-size:14px;padding:14px 0;border-block:1px solid rgba(15,27,61,.12)}
+.spec li{display:flex;justify-content:space-between;gap:12px}
+.spec b{font-weight:600}
+.prices{list-style:none;display:grid;gap:6px;font-size:15px}
+.prices li{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.prices li span:first-child{color:var(--muted)}
+.prices li b{font:500 26px var(--display);color:var(--navy)}
+.from{font:500 15px var(--display);font-style:italic;color:var(--gold-deep)}
+.vol .btn{margin-top:auto}
+.notes{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:14px;color:var(--muted)}
+.notes b{color:var(--navy)}
+
+/* steps */
+.steps{list-style:none;display:grid;gap:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:6px 18px;padding:28px 0;border-top:1px solid rgba(201,168,106,.45)}
+.steps li:last-child{border-bottom:1px solid rgba(201,168,106,.45)}
+.steps li::before{content:counter(s);font:italic 400 56px/1 var(--display);color:var(--gold);grid-row:span 2}
+.steps p{color:rgba(247,242,234,.8);font-size:16px}
+@media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr);gap:28px}.steps li{grid-template-columns:1fr;border:0;border-top:1px solid var(--gold);padding-top:22px}.steps li:last-child{border-bottom:0}.steps li::before{grid-row:auto;margin-bottom:8px}}
+
+/* reviews */
+.rev-top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--navy);background:none;color:var(--navy);cursor:pointer;font-size:20px;transition:.25s}
+.arrows button:hover{background:var(--navy);color:var(--gold)}
+.carousel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--gutter) 14px;margin-inline:calc(var(--gutter)*-1);scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.rev{flex:0 0 min(86%,380px);scroll-snap-align:start;min-width:0;background:#fff;border:1px solid rgba(15,27,61,.12);border-radius:6px;padding:24px;display:grid;gap:16px;align-content:start}
+.rev .ph{aspect-ratio:1/1;border-radius:4px}
+.rev blockquote{font:italic 400 22px/1.35 var(--display);color:var(--navy)}
+.rev cite{font-style:normal;font-size:13px;color:var(--muted)}
+.placeholder-flag{display:inline-block;font:700 11px var(--body);letter-spacing:.06em;background:var(--ivory-2);color:var(--gold-deep);padding:3px 9px;border-radius:999px}
+
+/* about */
+.about{display:grid;gap:clamp(28px,6vw,70px)}
+@media(min-width:900px){.about{grid-template-columns:.9fr 1.1fr;align-items:center}}
+.ph-about{aspect-ratio:4/5;border-radius:6px;background:linear-gradient(170deg,#25356a,#0F1B3D);color:rgba(247,242,234,.75);border-color:var(--gold)}
+.about .story{display:grid;gap:16px}
+.sig{font:italic 500 34px var(--display);color:var(--gold)}
+.certs{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.certs span{border:1px dashed var(--gold);border-radius:6px;padding:10px 14px;font-size:13px;color:rgba(247,242,234,.8)}
+.makeup{margin-top:10px;padding:20px 22px;border:1px solid rgba(201,168,106,.55);border-radius:6px;display:grid;gap:8px}
+.makeup a{color:var(--gold)}
+
+/* faq */
+.faq{max-width:820px}
+details{border-top:1px solid rgba(15,27,61,.2)}
+details:last-child{border-bottom:1px solid rgba(15,27,61,.2)}
+summary{cursor:pointer;list-style:none;padding:24px 44px 24px 0;font:500 clamp(22px,3vw,28px)/1.2 var(--display);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font:300 34px var(--display);color:var(--gold-deep);transition:transform .3s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{padding:0 44px 26px 0;color:var(--muted)}
+
+/* final */
+.final{background:var(--navy);color:var(--ivory);overflow:hidden}
+.final::before{content:"";position:absolute;right:-12%;top:-20%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(201,168,106,.22),transparent 65%);pointer-events:none}
+.final-grid{display:grid;gap:clamp(30px,6vw,70px);position:relative}
+@media(min-width:900px){.final-grid{grid-template-columns:1fr 1fr;align-items:center}}
+form{display:grid;gap:16px;background:rgba(247,242,234,.06);border:1px solid rgba(201,168,106,.5);padding:clamp(22px,4vw,36px);border-radius:8px}
+label{display:grid;gap:7px;font-size:14px;color:rgba(247,242,234,.85)}
+input[type=text],input[type=tel],select{width:100%;min-height:52px;border-radius:6px;border:1px solid rgba(247,242,234,.3);background:rgba(15,27,61,.6);color:var(--ivory);font:500 16px var(--body);padding:0 16px}
+select option{color:#000}
+input::placeholder{color:rgba(247,242,234,.45)}
+.form-msg{font-size:14px;color:var(--gold);min-height:1.4em}
+.alt-cta{display:flex;flex-wrap:wrap;gap:12px}
+.fine{font-size:13px;color:rgba(247,242,234,.6)}
+
+/* footer */
+footer{background:#0a1330;color:rgba(247,242,234,.8);padding-block:clamp(48px,8vw,80px) 40px}
+.foot{display:grid;gap:36px}
+@media(min-width:900px){.foot{grid-template-columns:1fr 1fr 1.2fr}}
+footer h3{font-size:24px;color:var(--gold);margin-bottom:10px}
+footer a{color:var(--ivory)}
+footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
+.map{min-height:230px;border-radius:6px;border:1px solid rgba(201,168,106,.5);background:
+  repeating-linear-gradient(0deg,transparent 0 38px,rgba(201,168,106,.12) 38px 39px),
+  repeating-linear-gradient(90deg,transparent 0 38px,rgba(201,168,106,.12) 38px 39px),#12204a;
+  display:grid;place-items:center;text-align:center;padding:20px;text-decoration:none;color:var(--ivory);gap:8px}
+.map b{font:500 22px var(--display)}
+.pin{width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--gold);margin:0 auto 4px}
+.copy{margin-top:40px;padding-top:20px;border-top:1px solid rgba(201,168,106,.25);font-size:13px;color:rgba(247,242,234,.55)}
+
+/* sticky mobile bar */
+.dock{position:fixed;inset:auto 0 0 0;z-index:55;display:flex;gap:10px;padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));background:rgba(15,27,61,.96);border-top:1px solid rgba(201,168,106,.5);backdrop-filter:blur(8px)}
+.dock .btn{flex:1;min-height:48px;padding:0 14px}
+.dock .wa{flex:0 0 auto;background:#25D366;color:#073b1d}
+@media(min-width:900px){.dock{inset:auto 24px 24px auto;background:none;border:0;padding:0;backdrop-filter:none}.dock .btn{flex:0 0 auto;box-shadow:0 10px 30px rgba(0,0,0,.35)}body{padding-bottom:0}}
+
+/* reveal */
+.rv{opacity:1;transform:none}
+.js .rv.pre{opacity:0;transform:translateY(18px)}
+.rv{transition:opacity .9s ease,transform .9s ease}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv.pre{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="strand" aria-hidden="true"><i id="strand"></i></div>
+
+<header class="top" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#hero" aria-label="Rapunzel Hair · ICE Extension">
+      <!-- LOGO: replace this inline emblem with the uploaded logo file (logo.svg / logo.webp) -->
+      <svg viewBox="0 0 64 64" role="img" aria-label="Rapunzel Hair logo placeholder"><circle cx="32" cy="32" r="30" fill="#0F1B3D" stroke="#C9A86A" stroke-width="1.5"/><path d="M32 14c-6 0-9 5-9 10 0 4 2 7 2 11-3 3-6 8-6 14M32 14c6 0 9 5 9 10 0 4-2 7-2 11 3 3 6 8 6 14M28 24c0 5 1 9 0 14M36 24c0 5-1 9 0 14" fill="none" stroke="#C9A86A" stroke-width="1.4" stroke-linecap="round"/><circle cx="32" cy="22" r="6" fill="none" stroke="#C9A86A" stroke-width="1.4"/></svg>
+      <span><b>RAPUNZEL HAIR</b><small>ICE EXTENSION</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#results" data-i18n="nav_results">Results</a>
+      <a href="#ice" data-i18n="nav_ice">ICE method</a>
+      <a href="#volume" data-i18n="nav_volume">Prices</a>
+      <a href="#about" data-i18n="nav_about">About Elen</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <a class="btn btn-gold" href="#book" data-i18n="cta_book_short">Book now</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 1. HERO -->
+<section class="hero" id="hero">
+  <div class="hero-media">
+    <!-- HERO VIDEO: compressed MP4/WebM, 1080p, under 3 MB, woman with long glossy hair on the RIGHT, empty space on the left.
+         <video autoplay muted loop playsinline preload="metadata" poster="media/hero-poster.webp"><source src="media/hero.webm" type="video/webm"><source src="media/hero.mp4" type="video/mp4"></video> -->
+    <div class="ph-video"><span data-i18n="ph_hero">Hero video slot: woman with long glossy hair on the right, muted loop, under 3 MB (MP4 + WebM, poster in WebP).</span></div>
+  </div>
+  <div class="wrap">
+    <h1 class="rv"><span data-i18n="h1">Invisible extensions. <em>Unforgettable hair.</em></span></h1>
+    <p class="sub rv" data-i18n="hero_sub">ICE cold extensions on invisible capsules · 100% Slavic hair · Brooklyn, NY</p>
+    <span class="offer rv" data-i18n="offer">Free consultation · we match length, volume and color to your hair</span>
+    <div class="cta-row rv">
+      <a class="btn btn-gold" href="#book" data-i18n="cta_book">Book a free consultation</a>
+      <a class="btn btn-line" href="#results" data-i18n="cta_see">See transformations</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. TRUST -->
+<div class="trust" aria-label="Why clients choose ICE">
+  <div class="wrap">
+    <ul>
+      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9" stroke-dasharray="2 3"/></svg><span data-i18n="t1">Invisible capsules</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg><span data-i18n="t2">No heat on your hair</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M6 21c0-8 2-14 6-18 4 4 6 10 6 18"/></svg><span data-i18n="t3">100% Slavic hair</span></li>
+      <li><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span data-i18n="t4">3–4 months of wear</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- 3. BEFORE / AFTER -->
+<section class="dark" id="results">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 data-i18n="ba_h">See the difference <em>for yourself</em></h2>
+      <hr class="rule">
+      <p class="lede" data-i18n="ba_p">Drag the line on each photo. Every result here is a real client of mine, done with the cold ICE method.</p>
+    </div>
+    <div class="ba-grid" id="baGrid"></div>
+    <p class="swipe-hint" data-i18n="ba_hint">Swipe sideways for more results on your phone.</p>
+    <div class="section-cta rv">
+      <a class="btn btn-gold" href="#book" data-i18n="cta_book">Book a free consultation</a>
+      <span data-i18n="ba_cta_note">Want this look? Let's plan yours.</span>
+    </div>
+  </div>
+</section>
+
+<!-- 4. WHY ICE -->
+<section id="ice">
+  <div class="wrap why-grid">
+    <div class="rv">
+      <h2 data-i18n="why_h">Why ICE feels like <em>your own hair</em></h2>
+      <hr class="rule">
+      <p class="lede" data-i18n="why_p">ICE is a cold method. I attach each strand with a tiny invisible capsule, without heating your hair or using glue.</p>
+      <div class="points">
+        <div><h3 data-i18n="w1h">What it is</h3><p data-i18n="w1p">Cold application. A small capsule holds each strand of premium hair close to your root. No hot tools touch your hair.</p></div>
+        <div><h3 data-i18n="w2h">Invisible and flat</h3><p data-i18n="w2p">The capsules are small, flat and matched to your shade, so they sit close to the scalp and disappear into your hair.</p></div>
+        <div><h3 data-i18n="w3h">Gentle on natural hair</h3><p data-i18n="w3p">No heat, no harsh glue. With regular move-ups, your own hair keeps breathing and growing.</p></div>
+      </div>
+      <p class="magic" data-i18n="magic">The invisible capsules are my magic.</p>
+    </div>
+    <div class="rv">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th><span class="sr" data-i18n="th_feat">Compare</span></th><th class="ice">ICE</th><th data-i18n="th_keratin">Hot keratin</th><th data-i18n="th_tape">Tape-ins</th></tr></thead>
+          <tbody>
+            <tr><th data-i18n="r1">How it's attached</th><td class="ice" data-i18n="r1a">Cold, invisible capsule</td><td data-i18n="r1b">Keratin bond melted with a heated tool</td><td data-i18n="r1c">Adhesive tape sandwiched on your hair</td></tr>
+            <tr><th data-i18n="r2">Heat on your hair</th><td class="ice" data-i18n="r2a">None</td><td data-i18n="r2b">Yes</td><td data-i18n="r2c">None</td></tr>
+            <tr><th data-i18n="r3">How it looks</th><td class="ice" data-i18n="r3a">Small, flat, color-matched</td><td data-i18n="r3b">Bonds can feel bulky</td><td data-i18n="r3c">Strips can show in updos</td></tr>
+            <tr><th data-i18n="r4">Wear</th><td class="ice" data-i18n="r4a">3–4 months</td><td data-i18n="r4b">Varies by method and care</td><td data-i18n="r4c">Varies by method and care</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tbl-note" data-i18n="tbl_note">General comparison of common methods. Your consultation tells you what suits your hair.</p>
+    </div>
+  </div>
+  <div class="wrap section-cta rv"><a class="btn btn-navy" href="#book" data-i18n="cta_book">Book a free consultation</a><span data-i18n="why_cta_note">Ask me anything about the method.</span></div>
+</section>
+
+<!-- 5. VOLUME -->
+<section class="alt" id="volume">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 data-i18n="v_h">Choose your <em>volume</em></h2>
+      <hr class="rule">
+      <p class="lede" data-i18n="v_p">Three packages, clear prices. The price depends on the length of the hair. At your free consultation we pick the exact amount for your head.</p>
+    </div>
+    <div class="vol-grid">
+      <article class="vol rv">
+        <div class="ph ph-vol"><span data-i18n="ph_v1">Photo slot: Minimal Volume result (subtle length, fine hair)</span></div>
+        <div class="vol-body">
+          <h3 data-i18n="v1h">Minimal Volume</h3>
+          <p class="who" data-i18n="v1w">For fine hair or your first extensions. Adds soft length and a little fullness.</p>
+          <ul class="spec"><li><span data-i18n="spec_hair">Hair amount</span><b>50–70 g</b></li><li><span data-i18n="spec_strands">Strands</span><b data-i18n="ph_strands">[approx. N strands]</b></li><li><span data-i18n="spec_removal">Removal</span><b>$150</b></li></ul>
+          <span class="from" data-i18n="from">from</span>
+          <ul class="prices"><li><span data-i18n="up18">Up to 18 in</span><b>$950</b></li><li><span>20–24 in</span><b>$1,100</b></li></ul>
+          <a class="btn btn-ghost" href="#book" data-i18n="cta_pick">Book this volume</a>
+        </div>
+      </article>
+      <article class="vol pop rv">
+        <span class="badge" data-i18n="popular">Most popular</span><!-- keep only if true; edit or remove -->
+        <div class="ph ph-vol"><span data-i18n="ph_v2">Photo slot: Natural Volume result (everyday length and fullness)</span></div>
+        <div class="vol-body">
+          <h3 data-i18n="v2h">Natural Volume</h3>
+          <p class="who" data-i18n="v2w">For everyday thickness and length that looks like you were born with it.</p>
+          <ul class="spec"><li><span data-i18n="spec_hair">Hair amount</span><b>100 g</b></li><li><span data-i18n="spec_strands">Strands</span><b data-i18n="ph_strands">[approx. N strands]</b></li><li><span data-i18n="spec_removal">Removal</span><b>$200</b></li></ul>
+          <span class="from" data-i18n="from">from</span>
+          <ul class="prices"><li><span data-i18n="up20">Up to 20 in</span><b>$1,200</b></li><li><span>22–24 in</span><b>$1,300</b></li><li><span>26 in</span><b>$1,400</b></li></ul>
+          <a class="btn btn-gold" href="#book" data-i18n="cta_pick">Book this volume</a>
+        </div>
+      </article>
+      <article class="vol rv">
+        <div class="ph ph-vol"><span data-i18n="ph_v3">Photo slot: Double Volume result (dramatic thickness and length)</span></div>
+        <div class="vol-body">
+          <h3 data-i18n="v3h">Double Volume</h3>
+          <p class="who" data-i18n="v3w">For the full Rapunzel look: maximum thickness and long, flowing length.</p>
+          <ul class="spec"><li><span data-i18n="spec_hair">Hair amount</span><b>150 g</b></li><li><span data-i18n="spec_strands">Strands</span><b data-i18n="ph_strands">[approx. N strands]</b></li><li><span data-i18n="spec_removal">Removal</span><b>$200–250</b></li></ul>
+          <span class="from" data-i18n="from">from</span>
+          <ul class="prices"><li><span>24 in</span><b>$1,550</b></li><li><span>26 in</span><b>$1,650</b></li><li><span>28 in</span><b>$1,750</b></li></ul>
+          <a class="btn btn-ghost" href="#book" data-i18n="cta_pick">Book this volume</a>
+        </div>
+      </article>
+    </div>
+    <div class="notes rv"><span><b data-i18n="moveup">Move-up / maintenance:</b> <span data-i18n="moveup_v">from $[price]</span></span><span data-i18n="notes_hair">All packages use 100% premium Slavic hair.</span></div>
+    <div class="section-cta rv"><a class="btn btn-navy" href="#book" data-i18n="cta_book">Book a free consultation</a><span data-i18n="v_cta_note">Not sure which volume? I'll tell you honestly.</span></div>
+  </div>
+</section>
+
+<!-- 6. HOW IT WORKS -->
+<section class="dark" id="how">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 data-i18n="how_h">How it works</h2><hr class="rule"><p class="lede" data-i18n="how_p">Four calm steps from your first message to hair you love.</p></div>
+    <ol class="steps rv">
+      <li><h3 data-i18n="s1h">Consultation and color match</h3><p data-i18n="s1p">We look at your hair, talk about your goals and match shade and texture. It's free.</p></li>
+      <li><h3 data-i18n="s2h">Hair selection</h3><p data-i18n="s2p">I choose the premium Slavic hair, length and amount that fit you.</p></li>
+      <li><h3 data-i18n="s3h">Cold application</h3><p data-i18n="s3p">I place each invisible capsule by hand. No heat touches your hair.</p></li>
+      <li><h3 data-i18n="s4h">Care and move-ups</h3><p data-i18n="s4p">You get a care routine. We meet for move-ups so your hair stays neat and healthy.</p></li>
+    </ol>
+    <div class="section-cta rv"><a class="btn btn-gold" href="#book" data-i18n="cta_start">Start with step one</a></div>
+  </div>
+</section>
+
+<!-- 7. REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="rev-top rv">
+      <div class="sec-head" style="margin-bottom:0"><h2 data-i18n="rev_h">What clients say</h2><hr class="rule"><p class="lede" data-i18n="rev_p">Real words from real clients, straight from Instagram.</p></div>
+      <div class="arrows"><button type="button" id="prev" aria-label="Previous review">←</button><button type="button" id="next" aria-label="Next review">→</button></div>
+    </div>
+    <div class="carousel" id="car" tabindex="0" aria-label="Client reviews" style="margin-top:34px">
+      <!-- REPLACE each placeholder with a real review, client photo and name (with permission). -->
+      <article class="rev"><div class="ph"><span data-i18n="ph_rev">Client photo slot</span></div><span class="placeholder-flag" data-i18n="flag">PLACEHOLDER · replace with a real review</span><blockquote>“[Real client review text goes here.]”</blockquote><cite>[Client name] · [month, year]</cite></article>
+      <article class="rev"><div class="ph"><span data-i18n="ph_rev">Client photo slot</span></div><span class="placeholder-flag" data-i18n="flag">PLACEHOLDER · replace with a real review</span><blockquote>“[Real client review text goes here.]”</blockquote><cite>[Client name] · [month, year]</cite></article>
+      <article class="rev"><div class="ph"><span data-i18n="ph_rev">Client photo slot</span></div><span class="placeholder-flag" data-i18n="flag">PLACEHOLDER · replace with a real review</span><blockquote>“[Real client review text goes here.]”</blockquote><cite>[Client name] · [month, year]</cite></article>
+      <article class="rev"><div class="ph"><span data-i18n="ph_rev">Client photo slot</span></div><span class="placeholder-flag" data-i18n="flag">PLACEHOLDER · replace with a real review</span><blockquote>“[Real client review text goes here.]”</blockquote><cite>[Client name] · [month, year]</cite></article>
+    </div>
+    <div class="section-cta rv"><a class="btn btn-ghost" href="https://instagram.com/rapunzel.iceextension" target="_blank" rel="noopener" data-i18n="rev_ig">Read more on Instagram</a><span data-i18n="rev_note">2,000+ followers · 480+ posts of real results</span></div>
+  </div>
+</section>
+
+<!-- 8. ABOUT -->
+<section class="dark" id="about">
+  <div class="wrap about">
+    <div class="ph ph-about rv"><span data-i18n="ph_about">Photo slot: Elen at work in the studio, hands in client's hair, natural light</span></div>
+    <div class="story rv">
+      <h2 data-i18n="ab_h">Hi, I'm Elen</h2>
+      <hr class="rule">
+      <p data-i18n="ab_p1">I started Rapunzel Hair because I wanted every woman to have long, thick hair without worrying that anyone could tell, or that her own hair would pay for it.</p>
+      <p data-i18n="ab_p2">That's why I work with the cold ICE method and the smallest invisible capsules. I take my time. Every head is different, and I never rush a color match.</p>
+      <p data-i18n="ab_p3">[Add your personal story here: how you started, years of experience, what you love about this work.]</p>
+      <div class="certs"><span data-i18n="cert">[Certificate / training 1]</span><span data-i18n="cert">[Certificate / training 2]</span></div>
+      <div class="makeup"><h3 data-i18n="mk_h">Hair & makeup</h3><p data-i18n="mk_p">Getting ready for an event? I also do hair styling and makeup. See the portfolio:</p><a href="https://instagram.com/belousovastyle.nyc" target="_blank" rel="noopener">@belousovastyle.nyc</a></div>
+      <div class="sig">Elen</div>
+      <div class="cta-row" style="margin-top:6px"><a class="btn btn-gold" href="#book" data-i18n="cta_meet">Meet me at a free consultation</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 data-i18n="faq_h">Questions I hear every day</h2><hr class="rule"></div>
+    <div class="faq rv">
+      <details open><summary data-i18n="q1">Will my extensions show?</summary><p data-i18n="a1">ICE capsules are small, flat and matched to your shade, and I place each one by hand. At your consultation we test the color and texture so everything blends in, even in a high ponytail.</p></details>
+      <details><summary data-i18n="q2">Does it damage my hair?</summary><p data-i18n="a2">ICE is cold application, so no heat touches your hair. When you come for move-ups on time and follow the care routine, your own hair stays healthy.</p></details>
+      <details><summary data-i18n="q3">How long does it last?</summary><p data-i18n="a3">Results last 3–4 months. After that we move the hair up or remove it.</p></details>
+      <details><summary data-i18n="q4">How often is maintenance?</summary><p data-i18n="a4">Your hair grows, so the capsules need to be moved up. I'll set your move-up schedule at your first appointment. [Confirm your usual interval, for example every 6–8 weeks.]</p></details>
+      <details><summary data-i18n="q5">Can I swim, go to the gym or use a straightener?</summary><p data-i18n="a5">Yes to all three, with a few simple rules. Rinse and dry hair after chlorine or salt, tie it up for workouts, and keep hot tools away from the capsules. I'll walk you through it at your appointment.</p></details>
+      <details><summary data-i18n="q6">How do I care for it?</summary><p data-i18n="a6">Brush gently from the ends up with a soft brush, use sulfate-free products, and avoid putting conditioner on the roots. You'll go home with a short care guide.</p></details>
+    </div>
+    <div class="section-cta rv"><a class="btn btn-navy" href="#book" data-i18n="cta_book">Book a free consultation</a><span data-i18n="faq_cta_note">Still curious? Ask me at your consultation.</span></div>
+  </div>
+</section>
+
+<!-- 10. FINAL CTA -->
+<section class="final" id="book">
+  <div class="wrap final-grid">
+    <div class="rv">
+      <h2 data-i18n="f_h">Book a <em>free consultation</em></h2>
+      <hr class="rule">
+      <p class="lede" data-i18n="f_p">We'll match length, volume and color to your hair. No pressure, no obligation.</p>
+      <div class="alt-cta" style="margin-top:28px">
+        <a class="btn btn-gold" href="https://wa.me/[PHONE_DIGITS]" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-line" href="https://ig.me/m/rapunzel.iceextension" target="_blank" rel="noopener" data-i18n="dm">Instagram DM</a>
+      </div>
+      <p class="fine" style="margin-top:16px">[Phone number]</p>
+    </div>
+    <form id="form" class="rv" novalidate>
+      <label for="f-name"><span data-i18n="l_name">Your name</span><input id="f-name" name="name" type="text" autocomplete="name" required></label>
+      <label for="f-phone"><span data-i18n="l_phone">Phone</span><input id="f-phone" name="phone" type="tel" autocomplete="tel" required placeholder="(___) ___-____"></label>
+      <label for="f-vol"><span data-i18n="l_vol">Desired volume</span>
+        <select id="f-vol" name="volume"><option value="Not sure yet" data-i18n="o0">Not sure yet</option><option value="Minimal Volume" data-i18n="v1h">Minimal Volume</option><option value="Natural Volume" data-i18n="v2h">Natural Volume</option><option value="Double Volume" data-i18n="v3h">Double Volume</option></select></label>
+      <button class="btn btn-gold" type="submit" data-i18n="submit">Book my free consultation</button>
+      <p class="form-msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- 11. FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h3 data-i18n="ft_visit">Visit the studio</h3>
+        <address style="font-style:normal;line-height:1.7">Rapunzel Hair · ICE Extension<br>1414 Sheepshead Bay Rd, Unit 105<br>Brooklyn, NY</address>
+        <p style="margin-top:12px;font-size:15px"><span data-i18n="ft_hours">Hours:</span> [Mon–Sat, 10:00–19:00]</p>
+      </div>
+      <div>
+        <h3 data-i18n="ft_contact">Contact</h3>
+        <ul>
+          <li><span data-i18n="ft_phone">Phone:</span> [phone]</li>
+          <li><a href="https://instagram.com/rapunzel.iceextension" target="_blank" rel="noopener">Instagram @rapunzel.iceextension</a></li>
+          <li><a href="https://instagram.com/belousovastyle.nyc" target="_blank" rel="noopener">Makeup @belousovastyle.nyc</a></li>
+        </ul>
+      </div>
+      <!-- MAP: on the live site, swap this card for the Google Maps iframe:
+           <iframe title="Rapunzel Hair on Google Maps" loading="lazy" width="100%" height="260" style="border:0" src="https://www.google.com/maps?q=1414+Sheepshead+Bay+Rd+Brooklyn+NY&output=embed"></iframe> -->
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=1414+Sheepshead+Bay+Rd+Brooklyn+NY" target="_blank" rel="noopener"><span><i class="pin"></i><b data-i18n="map">Sheepshead Bay, Brooklyn</b><span data-i18n="map_open">Open in Google Maps</span></span></a>
+    </div>
+    <p class="copy">© Rapunzel Hair · ICE Extension · Hair by Elen · Brooklyn, NY</p>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="btn btn-gold" href="#book" data-i18n="cta_book_short">Book now</a>
+  <a class="btn wa" href="https://wa.me/[PHONE_DIGITS]" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp</a>
+</div>
+
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
+
+<script>
+document.documentElement.classList.add('js');
+
+/* ---------- i18n ---------- */
+const RU = {
+nav_results:"Результаты",nav_ice:"Метод ICE",nav_volume:"Цены",nav_about:"Об Элен",nav_faq:"Вопросы",
+cta_book_short:"Записаться",cta_book:"Записаться на бесплатную консультацию",cta_see:"Смотреть результаты",
+h1:"Невидимое наращивание. <em>Незабываемые волосы.</em>",
+hero_sub:"Холодное наращивание ICE на невидимых капсулах · 100% славянские волосы · Бруклин, Нью-Йорк",
+offer:"Бесплатная консультация · подберём длину, объём и цвет под ваши волосы",
+ph_hero:"Место для видео: девушка с длинными блестящими волосами справа, без звука, цикл до 3 МБ.",
+t1:"Невидимые капсулы",t2:"Без нагрева ваших волос",t3:"100% славянские волосы",t4:"Носка 3–4 месяца",
+ba_h:"Посмотрите разницу <em>своими глазами</em>",ba_p:"Двигайте линию на каждом фото. Все результаты здесь реальных клиенток, сделаны холодным методом ICE.",
+ba_hint:"На телефоне листайте вбок, чтобы увидеть больше работ.",ba_cta_note:"Хотите так же? Спланируем ваш образ.",
+why_h:"Почему ICE ощущается как <em>ваши собственные волосы</em>",
+why_p:"ICE — холодный метод. Каждую прядь я крепню крошечной невидимой капсулой, без нагрева и клея.",
+w1h:"Что это",w1p:"Холодное наращивание. Маленькая капсула держит прядь премиальных волос у корня. Горячие приборы не касаются ваших волос.",
+w2h:"Невидимо и плоско",w2p:"Капсулы маленькие, плоские и подобраны под ваш оттенок, поэтому ложатся близко к коже и растворяются в волосах.",
+w3h:"Бережно к своим волосам",w3p:"Без нагрева и агрессивного клея. При регулярной коррекции ваши волосы дышат и растут.",
+magic:"Невидимые капсулы — моя магия.",
+th_feat:"Сравнение",th_keratin:"Горячий кератин",th_tape:"Ленточное",
+r1:"Как крепится",r1a:"Холодная невидимая капсула",r1b:"Кератин плавится горячим инструментом",r1c:"Клейкая лента на ваших волосах",
+r2:"Нагрев волос",r2a:"Нет",r2b:"Да",r2c:"Нет",
+r3:"Как выглядит",r3a:"Маленькие, плоские, под цвет",r3b:"Капсулы могут ощущаться объёмными",r3c:"Ленты могут быть видны в причёске",
+r4:"Носка",r4a:"3–4 месяца",r4b:"Зависит от метода и ухода",r4c:"Зависит от метода и ухода",
+tbl_note:"Общее сравнение распространённых методов. На консультации мы узнаем, что подходит именно вам.",
+why_cta_note:"Задайте мне любой вопрос о методе.",
+v_h:"Выберите свой <em>объём</em>",v_p:"Три пакета, прозрачные цены. Цена зависит от длины волос. На бесплатной консультации мы точно подберём количество волос.",
+ph_v1:"Место для фото: результат Minimal Volume",ph_v2:"Место для фото: результат Natural Volume",ph_v3:"Место для фото: результат Double Volume",
+v1h:"Minimal Volume",v1w:"Для тонких волос или первого наращивания. Добавляет мягкую длину и немного густоты.",
+v2h:"Natural Volume",v2w:"Для ежедневной густоты и длины, которая выглядит как ваша.",
+v3h:"Double Volume",v3w:"Для образа Рапунцель: максимум густоты и длинные струящиеся волосы.",
+popular:"Самый популярный",spec_hair:"Объём волос",spec_strands:"Прядей",ph_strands:"[примерно N прядей]",spec_removal:"Снятие",
+from:"от",up18:"До 18 дюймов",up20:"До 20 дюймов",cta_pick:"Записаться на этот объём",
+moveup:"Коррекция:",moveup_v:"от $[цена]",notes_hair:"Все пакеты — 100% премиальные славянские волосы.",
+v_cta_note:"Не уверены в объёме? Скажу честно, что вам подойдёт.",
+how_h:"Как это работает",how_p:"Четыре спокойных шага от первого сообщения до волос, которые вы любите.",
+s1h:"Консультация и подбор цвета",s1p:"Смотрим ваши волосы, обсуждаем цель, подбираем оттенок и структуру. Бесплатно.",
+s2h:"Подбор волос",s2p:"Я выбираю премиальные славянские волосы, длину и количество, которые подходят вам.",
+s3h:"Холодное наращивание",s3p:"Каждую невидимую капсулу я ставлю вручную. Нагрев к вашим волосам не прикасается.",
+s4h:"Уход и коррекции",s4p:"Вы получаете рекомендации по уходу. На коррекциях волосы остаются аккуратными и здоровыми.",
+cta_start:"Начать с первого шага",
+rev_h:"Что говорят клиентки",rev_p:"Живые слова реальных клиенток, прямо из Instagram.",flag:"ЗАГЛУШКА · замените реальным отзывом",ph_rev:"Место для фото клиентки",
+rev_ig:"Больше отзывов в Instagram",rev_note:"2000+ подписчиков · 480+ публикаций с реальными результатами",
+ab_h:"Привет, я Элен",ab_p1:"Я создала Rapunzel Hair, чтобы у каждой женщины были длинные густые волосы, и чтобы не нужно было переживать, что это заметно или что пострадают свои волосы.",
+ab_p2:"Поэтому я работаю холодным методом ICE и самыми маленькими невидимыми капсулами. Я не спешу. Каждая голова особенная, и подбор цвета я никогда не тороплю.",
+ab_p3:"[Добавьте вашу личную историю: как начали, опыт, что любите в этой работе.]",
+cert:"[Сертификат / обучение]",ph_about:"Место для фото: Элен за работой в студии, при естественном свете",
+mk_h:"Причёски и макияж",mk_p:"Готовитесь к событию? Я также делаю укладки и макияж. Смотрите портфолио:",cta_meet:"Познакомимся на бесплатной консультации",
+faq_h:"Вопросы, которые мне задают каждый день",
+q1:"Будет ли видно наращивание?",a1:"Капсулы ICE маленькие, плоские и подобраны под ваш оттенок, и каждую я ставлю вручную. На консультации мы проверяем цвет и текстуру, чтобы всё сливалось, даже в высоком хвосте.",
+q2:"Вредит ли это моим волосам?",a2:"ICE — холодное наращивание, нагрев к волосам не прикасается. Если приходить на коррекции вовремя и следовать уходу, свои волосы остаются здоровыми.",
+q3:"Как долго это носится?",a3:"Результат держится 3–4 месяца. Затем волосы переставляют или снимают.",
+q4:"Как часто нужна коррекция?",a4:"Волосы отрастают, поэтому капсулы нужно переставлять. График коррекций я назначу на первом приёме. [Уточните ваш обычный интервал, например каждые 6–8 недель.]",
+q5:"Можно ли плавать, ходить в зал и пользоваться утюжком?",a5:"Да, со простыми правилами. После хлорки или соли промойте и просушите волосы, на тренировке собирайте их, а горячие приборы держите подальше от капсул. Всё объясню на приёме.",
+q6:"Как за этим ухаживать?",a6:"Расчёсывайте мягкой щёткой от кончиков вверх, используйте бессульфатные средства и не наносите кондиционер на корни. Вы получите короткую памятку по уходу.",
+faq_cta_note:"Остались вопросы? Спросите на консультации.",
+f_h:"Запишитесь на <em>бесплатную консультацию</em>",f_p:"Подберём длину, объём и цвет под ваши волосы. Без давления и обязательств.",dm:"Написать в Instagram",
+l_name:"Ваше имя",l_phone:"Телефон",l_vol:"Желаемый объём",o0:"Пока не знаю",submit:"Записаться на бесплатную консультацию",
+ft_visit:"Приходите в студию",ft_hours:"Часы работы:",ft_contact:"Контакты",ft_phone:"Телефон:",map:"Шипсхед-Бей, Бруклин",map_open:"Открыть в Google Maps"
+};
+const EN = {};
+document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(!(k in EN))EN[k]=el.innerHTML;});
+const META = {
+ en:{title:"Rapunzel Hair · ICE Extension | Invisible hair extensions in Brooklyn",desc:"Cold invisible hair extensions in Brooklyn, NY. ICE capsules, no heat on your hair, 100% Slavic hair, 3–4 months of wear. Book a free consultation with Elen at Sheepshead Bay."},
+ ru:{title:"Наращивание волос Бруклин | Rapunzel Hair · ICE Extension",desc:"Холодное невидимое наращивание волос в Бруклине, Нью-Йорк. Капсулы ICE, без нагрева, 100% славянские волосы, носка 3–4 месяца. Бесплатная консультация у Элен, Шипсхед-Бей."}
+};
+function setLang(l){
+  const dict=l==='ru'?RU:EN;
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;const v=dict[k]!==undefined?dict[k]:EN[k];if(v!==undefined)el.innerHTML=v;});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+  document.title=META[l].title;
+  document.querySelector('meta[name=description]').content=META[l].desc;
+  buildBA(l);
+  try{localStorage.setItem('rh-lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+
+/* ---------- before/after ---------- */
+const BA_LABELS={en:{b:"Before",a:"After",slot:(n,t)=>`${t} photo slot ${n}`,cap:n=>`Transformation ${n}`,detail:"[Volume · length · short note]"},
+                 ru:{b:"До",a:"После",slot:(n,t)=>`Место для фото «${t}» ${n}`,cap:n=>`Преображение ${n}`,detail:"[Объём · длина · короткая заметка]"}};
+function buildBA(l){
+  const L=BA_LABELS[l],g=document.getElementById('baGrid');
+  const saved=[...g.querySelectorAll('input')].map(i=>i.value);
+  g.innerHTML='';
+  for(let n=1;n<=6;n++){
+    const el=document.createElement('div');el.className='ba';
+    el.innerHTML=`<figure><div class="ba-frame" style="--pos:${saved[n-1]||50}%">
+      <div class="ba-layer ba-after"><small>${L.slot(n,L.a)}</small></div>
+      <div class="ba-layer ba-before"><small>${L.slot(n,L.b)}</small></div>
+      <span class="ba-tag l">${L.b}</span><span class="ba-tag r">${L.a}</span>
+      <div class="ba-handle"></div>
+      <input type="range" min="0" max="100" value="${saved[n-1]||50}" aria-label="${L.cap(n)}: ${L.b} / ${L.a}">
+      </div><figcaption><b>${L.cap(n)}</b>${L.detail}</figcaption></figure>`;
+    g.appendChild(el);
+  }
+  g.querySelectorAll('.ba-frame').forEach(f=>{
+    const r=f.querySelector('input');
+    r.addEventListener('input',()=>f.style.setProperty('--pos',r.value+'%'));
+  });
+}
+/* Real photos: replace each .ba-after/.ba-before gradient with <img loading="lazy" src="img/ba-N-after.webp" alt="Hair extensions in Brooklyn: after"> */
+
+/* ---------- carousel ---------- */
+const car=document.getElementById('car');
+const step=()=>car.querySelector('.rev').offsetWidth+18;
+document.getElementById('next').onclick=()=>car.scrollBy({left:step(),behavior:'smooth'});
+document.getElementById('prev').onclick=()=>car.scrollBy({left:-step(),behavior:'smooth'});
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();car.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();car.scrollBy({left:-step(),behavior:'smooth'})}});
+
+/* ---------- form ---------- */
+const FORM_ENDPOINT=""; // paste a Formspree / Getform / own endpoint URL here
+document.getElementById('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target,msg=document.getElementById('msg'),ru=document.documentElement.lang==='ru';
+  const name=f.name.value.trim(),phone=f.phone.value.trim();
+  if(!name||phone.replace(/\D/g,'').length<10){msg.textContent=ru?'Введите имя и телефон с кодом (10 цифр).':'Please enter your name and a 10-digit phone number.';return}
+  const data={name,phone,volume:f.volume.value};
+  if(!FORM_ENDPOINT){
+    msg.textContent=ru?'Форма ещё не подключена. Напишите нам в WhatsApp или Instagram DM выше.':'The form is not connected yet. Please message us on WhatsApp or Instagram DM above.';
+    return;
+  }
+  try{
+    const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    if(!r.ok)throw 0;
+    msg.textContent=ru?'Спасибо! Элен свяжется с вами в ближайшее время.':'Thank you! Elen will contact you shortly.';f.reset();
+  }catch(_){msg.textContent=ru?'Не удалось отправить. Попробуйте ещё раз или напишите в WhatsApp.':'Could not send. Try again or message us on WhatsApp.'}
+});
+
+/* ---------- header, strand, reveal ---------- */
+const hdr=document.getElementById('top'),strand=document.getElementById('strand');
+function onScroll(){
+  hdr.classList.toggle('solid',scrollY>40);
+  const h=document.documentElement.scrollHeight-innerHeight;
+  strand.style.height=(h>0?Math.min(100,scrollY/h*100):0)+'%';
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const rvs=[...document.querySelectorAll('.rv')].filter(el=>el.getBoundingClientRect().top>innerHeight*.9);
+rvs.forEach(el=>el.classList.add('pre'));
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove('pre');io.unobserve(en.target)}}),{threshold:.08});
+  rvs.forEach(el=>io.observe(el));
+}
+setTimeout(()=>rvs.forEach(el=>el.classList.remove('pre')),4000); // safety: never leave content hidden
+
+/* init */
+let start='en';try{start=localStorage.getItem('rh-lang')||((navigator.language||'').startsWith('ru')?'ru':'en')}catch(e){}
+buildBA('en');
+if(start==='ru')setLang('ru');
+</script>
+</body>
+</html>
