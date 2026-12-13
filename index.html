@@ -153,8 +153,9 @@ header.top.solid{background:rgba(15,27,61,.94);backdrop-filter:blur(10px);box-sh
 .ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 @media(max-width:900px){.ba-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);padding-bottom:10px;scrollbar-width:thin}.ba{flex:0 0 82%;scroll-snap-align:center;min-width:0}}
 .ba figure{display:grid;gap:12px}
-.ba-frame{--pos:50%;position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#222;user-select:none;touch-action:pan-y}
+.ba-frame{--pos:50%;position:relative;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:#222;user-select:none;touch-action:pan-y}
 .ba-layer{position:absolute;inset:0;display:flex;align-items:flex-end;padding:16px;font-size:12px;line-height:1.4;color:rgba(255,255,255,.85)}
+.ba-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .ba-layer small{background:rgba(15,27,61,.6);padding:6px 10px;border-radius:6px;max-width:80%}
 .ba-after{background:radial-gradient(ellipse 55% 85% at 50% 60%,rgba(201,168,106,.75),transparent 70%),linear-gradient(170deg,#4a3a2a,#8c6f47 55%,#d9bf8d)}
 .ba-before{background:radial-gradient(ellipse 40% 55% at 50% 40%,rgba(255,255,255,.18),transparent 70%),linear-gradient(170deg,#3a3d4a,#5e6270 60%,#7c8090);clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
@@ -179,6 +180,9 @@ header.top.solid{background:rgba(15,27,61,.94);backdrop-filter:blur(10px);box-sh
 .points h3{margin-bottom:4px}
 .points p{color:var(--muted);font-size:16px}
 .magic{font-family:var(--display);font-style:italic;font-size:clamp(24px,3.2vw,34px);line-height:1.25;color:var(--navy);margin-top:34px;max-width:24ch}
+.cap-fig{display:grid;grid-template-columns:minmax(0,200px) 1fr;gap:18px;align-items:center;margin-bottom:24px}
+.cap-fig img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;border:1px solid rgba(15,27,61,.15)}
+.cap-fig figcaption{font:italic 400 clamp(20px,2.6vw,26px)/1.3 var(--display);color:var(--navy)}
 .tbl-wrap{overflow-x:auto;border:1px solid rgba(15,27,61,.15);border-radius:6px;background:#fff}
 table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}
 th,td{padding:15px 16px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(15,27,61,.1)}
@@ -196,7 +200,7 @@ tr:last-child th,tr:last-child td{border-bottom:0}
 .vol.pop{border-color:var(--gold);box-shadow:0 18px 50px -20px rgba(15,27,61,.45)}
 .vol .badge{position:absolute;top:14px;left:14px;background:var(--gold);color:var(--navy);font:700 12px var(--body);padding:5px 12px;border-radius:999px;z-index:2}
 .ph{position:relative;background:linear-gradient(160deg,#d8cdb9,#b59d78);display:grid;place-items:center;text-align:center;padding:16px;color:rgba(15,27,61,.75);font-size:12px;line-height:1.4;border:1px dashed rgba(15,27,61,.35)}
-.ph-vol{aspect-ratio:4/3;border-width:0 0 1px 0}
+.vol-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid rgba(15,27,61,.12)}
 .vol-body{padding:26px;display:flex;flex-direction:column;gap:14px;flex:1}
 .vol-body .who{color:var(--muted);font-size:15px}
 .spec{list-style:none;display:grid;gap:8px;font-size:14px;padding:14px 0;border-block:1px solid rgba(15,27,61,.12)}
@@ -235,7 +239,7 @@ tr:last-child th,tr:last-child td{border-bottom:0}
 /* about */
 .about{display:grid;gap:clamp(28px,6vw,70px)}
 @media(min-width:900px){.about{grid-template-columns:.9fr 1.1fr;align-items:center}}
-.ph-about{aspect-ratio:4/5;border-radius:6px;background:linear-gradient(170deg,#25356a,#0F1B3D);color:rgba(247,242,234,.75);border-color:var(--gold)}
+.about-img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;border:1px solid var(--gold)}
 .about .story{display:grid;gap:16px}
 .sig{font:italic 500 34px var(--display);color:var(--gold)}
 .certs{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
@@ -386,6 +390,7 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
       <p class="magic" data-i18n="magic">The invisible capsules are my magic.</p>
     </div>
     <div class="rv">
+      <figure class="cap-fig"><img loading="lazy" decoding="async" src="img/capsules.webp" width="566" height="632" alt="Close-up of tiny invisible ICE capsules attached at the roots of a client's hair"><figcaption data-i18n="cap_fig">Tiny capsules sit flat at the roots and blend into your hair.</figcaption></figure>
       <div class="tbl-wrap">
         <table>
           <thead><tr><th><span class="sr" data-i18n="th_feat">Compare</span></th><th class="ice">ICE</th><th data-i18n="th_keratin">Hot keratin</th><th data-i18n="th_tape">Tape-ins</th></tr></thead>
@@ -413,7 +418,7 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
     </div>
     <div class="vol-grid">
       <article class="vol rv">
-        <div class="ph ph-vol"><span data-i18n="ph_v1">Photo slot: Minimal Volume result (subtle length, fine hair)</span></div>
+        <img class="vol-img" loading="lazy" decoding="async" src="img/vol-minimal.webp" width="900" height="675" alt="Sleek, natural-length hair after Minimal Volume ICE extensions">
         <div class="vol-body">
           <h3 data-i18n="v1h">Minimal Volume</h3>
           <p class="who" data-i18n="v1w">For fine hair or your first extensions. Adds soft length and a little fullness.</p>
@@ -425,7 +430,7 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
       </article>
       <article class="vol pop rv">
         <span class="badge" data-i18n="popular">Most popular</span><!-- keep only if true; edit or remove -->
-        <div class="ph ph-vol"><span data-i18n="ph_v2">Photo slot: Natural Volume result (everyday length and fullness)</span></div>
+        <img class="vol-img" loading="lazy" decoding="async" src="img/vol-natural.webp" width="900" height="675" alt="Wavy full hair after Natural Volume ICE extensions">
         <div class="vol-body">
           <h3 data-i18n="v2h">Natural Volume</h3>
           <p class="who" data-i18n="v2w">For everyday thickness and length that looks like you were born with it.</p>
@@ -436,7 +441,7 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
         </div>
       </article>
       <article class="vol rv">
-        <div class="ph ph-vol"><span data-i18n="ph_v3">Photo slot: Double Volume result (dramatic thickness and length)</span></div>
+        <img class="vol-img" loading="lazy" decoding="async" src="img/vol-double.webp" width="900" height="675" alt="Thick voluminous hair after Double Volume ICE extensions">
         <div class="vol-body">
           <h3 data-i18n="v3h">Double Volume</h3>
           <p class="who" data-i18n="v3w">For the full Rapunzel look: maximum thickness and long, flowing length.</p>
@@ -487,7 +492,7 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
 <!-- 8. ABOUT -->
 <section class="dark" id="about">
   <div class="wrap about">
-    <div class="ph ph-about rv"><span data-i18n="ph_about">Photo slot: Elen at work in the studio, hands in client's hair, natural light</span></div>
+    <img class="about-img rv" loading="lazy" decoding="async" src="img/about-elen.webp" width="900" height="945" alt="Elen placing invisible ICE capsules on a client's hair in the Brooklyn studio">
     <div class="story rv">
       <h2 data-i18n="ab_h">Hi, I'm Elen</h2>
       <hr class="rule">
@@ -601,7 +606,7 @@ r1:"Как крепится",r1a:"Холодная невидимая капсу
 r2:"Нагрев волос",r2a:"Нет",r2b:"Да",r2c:"Нет",
 r3:"Как выглядит",r3a:"Маленькие, плоские, под цвет",r3b:"Капсулы могут ощущаться объёмными",r3c:"Ленты могут быть видны в причёске",
 r4:"Носка",r4a:"3–4 месяца",r4b:"Зависит от метода и ухода",r4c:"Зависит от метода и ухода",
-tbl_note:"Общее сравнение распространённых методов. На консультации мы узнаем, что подходит именно вам.",
+cap_fig:"Крошечные капсулы лежат плоско у корней и сливаются с вашими волосами.",tbl_note:"Общее сравнение распространённых методов. На консультации мы узнаем, что подходит именно вам.",
 why_cta_note:"Задайте мне любой вопрос о методе.",
 v_h:"Выберите свой объём",v_p:"Три пакета, прозрачные цены. Цена зависит от длины волос. На бесплатной консультации мы точно подберём количество волос.",
 ph_v1:"Место для фото: результат Minimal Volume",ph_v2:"Место для фото: результат Natural Volume",ph_v3:"Место для фото: результат Double Volume",
@@ -656,8 +661,8 @@ function setLang(l){
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
 
 /* ---------- before/after ---------- */
-const BA_LABELS={en:{b:"Before",a:"After",slot:(n,t)=>`${t} photo slot ${n}`,cap:n=>`Transformation ${n}`,detail:"[Volume · length · short note]"},
-                 ru:{b:"До",a:"После",slot:(n,t)=>`Место для фото «${t}» ${n}`,cap:n=>`Преображение ${n}`,detail:"[Объём · длина · короткая заметка]"}};
+const BA_LABELS={en:{b:"Before",a:"After",cap:n=>`Transformation ${n}`,detail:"ICE cold extensions",altb:n=>`Client hair before ICE extensions, result ${n}`,alta:n=>`Client hair after ICE extensions, result ${n}`},
+                 ru:{b:"До",a:"После",cap:n=>`Преображение ${n}`,detail:"Холодное наращивание ICE",altb:n=>`Волосы клиентки до наращивания ICE, результат ${n}`,alta:n=>`Волосы клиентки после наращивания ICE, результат ${n}`}};
 function buildBA(l){
   const L=BA_LABELS[l],g=document.getElementById('baGrid');
   const saved=[...g.querySelectorAll('input')].map(i=>i.value);
@@ -665,8 +670,8 @@ function buildBA(l){
   for(let n=1;n<=6;n++){
     const el=document.createElement('div');el.className='ba';
     el.innerHTML=`<figure><div class="ba-frame" style="--pos:${saved[n-1]||50}%">
-      <div class="ba-layer ba-after"><small>${L.slot(n,L.a)}</small></div>
-      <div class="ba-layer ba-before"><small>${L.slot(n,L.b)}</small></div>
+      <div class="ba-layer ba-after"><img loading="lazy" decoding="async" src="img/ba-${n}-after.webp" alt="${L.alta(n)}"></div>
+      <div class="ba-layer ba-before"><img loading="lazy" decoding="async" src="img/ba-${n}-before.webp" alt="${L.altb(n)}"></div>
       <span class="ba-tag l">${L.b}</span><span class="ba-tag r">${L.a}</span>
       <div class="ba-handle"></div>
       <input type="range" min="0" max="100" value="${saved[n-1]||50}" aria-label="${L.cap(n)}: ${L.b} / ${L.a}">
@@ -678,7 +683,6 @@ function buildBA(l){
     const vt=()=>{r.setAttribute('aria-valuetext',`${r.value}% ${L.b}`);f.style.setProperty('--pos',r.value+'%')};r.addEventListener('input',vt);vt();
   });
 }
-/* Real photos: replace each .ba-after/.ba-before gradient with <img loading="lazy" src="img/ba-N-after.webp" alt="Hair extensions in Brooklyn: after"> */
 
 /* ---------- carousel ---------- */
 const car=document.getElementById('car');
