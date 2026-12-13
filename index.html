@@ -245,26 +245,26 @@ tr:last-child th,tr:last-child td{border-bottom:0}
 .notes b{color:var(--navy)}
 
 /* steps */
-.steps{list-style:none;display:grid;gap:0;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:6px 18px;padding:28px 0;border-top:1px solid rgba(201,168,106,.45)}
-.steps li:last-child{border-bottom:1px solid rgba(201,168,106,.45)}
-.steps li{position:relative}
-.steps li::before{content:counter(s);font:italic 400 56px/1 var(--display);color:var(--gold);grid-row:span 2;transform-origin:0 60%;transition:transform .6s cubic-bezier(.22,1,.36,1),text-shadow .6s,color .6s}
-.steps li::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),rgba(201,168,106,.25));transform:scaleX(0);transform-origin:0 50%;opacity:0;pointer-events:none}
-.steps li.on::before{transform:scale(1.14);text-shadow:0 0 26px rgba(201,168,106,.65);color:#E3C98F}
-.steps li h3,.steps li p{transition:color .6s}
-.steps li.on h3{color:var(--gold)}
-.js .steps:not(.go) li{opacity:0;transform:translateY(26px)}
-.js .steps:not(.go) li::before{transform:scale(.4);opacity:0}
-.steps.go li{transition:opacity .8s ease calc(var(--i)*.38s),transform .8s cubic-bezier(.22,1,.36,1) calc(var(--i)*.38s)}
-.steps.go li::before{animation:stepPop .7s cubic-bezier(.34,1.56,.64,1) calc(var(--i)*.38s + .15s) backwards}
-.steps.go li.on::before{animation:none}
-@keyframes stepPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
-@keyframes stepLine{from{transform:scaleX(0);opacity:1}to{transform:scaleX(1);opacity:1}}
-@media(min-width:900px){.steps li::after{opacity:1}.steps.go li::after{transform:scaleX(1)}.steps.go li::after{animation:stepLine .9s cubic-bezier(.22,1,.36,1) calc(var(--i)*.38s + .1s) backwards}.steps li.on::after{box-shadow:0 0 14px rgba(201,168,106,.8)}}
-@media(max-width:899px){.steps li::after{top:-1px;opacity:1}.steps.go li::after{animation:stepLine .9s cubic-bezier(.22,1,.36,1) calc(var(--i)*.38s + .1s) backwards}.steps li:not(.on)::after{transform:scaleX(1);opacity:0}.steps li.on::after{opacity:1;transform:scaleX(1)}}
+/* how it works: scroll-driven (port of the "you can scroll" effect) */
+.steps-track{--p:0;position:relative}
+.steps{--hue:42;list-style:none;display:grid;gap:0;counter-reset:s}
+.steps li{--w:1;counter-increment:s;position:relative;display:grid;grid-template-columns:64px 1fr;gap:6px 18px;padding:28px 0;border-top:1px solid rgba(201,168,106,.25);opacity:calc(.22 + .78*var(--w));will-change:opacity}
+.steps li:last-child{border-bottom:1px solid rgba(201,168,106,.25)}
+.steps li::before{content:counter(s);font:italic 400 56px/1 var(--display);color:hsl(var(--hue) calc(40% + 22%*var(--w)) calc(52% + 12%*var(--w)));grid-row:span 2;transform-origin:0 60%;transform:scale(calc(1 + .16*var(--w)));text-shadow:0 0 calc(30px*var(--w)) hsl(var(--hue) 70% 60% / calc(.7*var(--w)))}
+.steps li::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:linear-gradient(90deg,hsl(var(--hue) 55% 62%),hsl(var(--hue) 55% 62% / .25));transform:scaleX(var(--w));transform-origin:0 50%;box-shadow:0 0 calc(14px*var(--w)) hsl(var(--hue) 70% 60% / calc(.8*var(--w)))}
+.steps li h3{color:color-mix(in srgb,var(--gold) calc(var(--w)*100%),var(--ivory))}
 .steps p{color:rgba(247,242,234,.8);font-size:16px}
 @media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr);gap:28px}.steps li{grid-template-columns:1fr;border:0;border-top:1px solid rgba(201,168,106,.18);padding-top:22px}.steps li:last-child{border-bottom:0}.steps li::before{grid-row:auto;margin-bottom:8px}}
+/* tall scroll track with a sticky stage (only when JS runs and motion is allowed) */
+@media(prefers-reduced-motion:no-preference) and (min-width:900px){
+  .js .steps-track{height:calc(var(--n,4)*48vh + 46vh)}
+  .js .steps-stage{position:sticky;top:max(96px,calc((100vh - 520px)/2))}.js .steps-stage .sec-head{margin-bottom:28px}
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:899px){
+  .js .steps-track{height:calc(var(--n,4)*48vh + 46vh)}
+  .js .steps-stage{display:contents}
+  .js .steps-track .steps{position:sticky;top:84px}.js .steps li{padding:16px 0}.js .steps li::before{font-size:44px}
+}
 
 /* reviews */
 .rev-top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
@@ -346,7 +346,7 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
 .rv{opacity:1;transform:none}
 .js .rv.pre{opacity:0;transform:translateY(18px)}
 .rv{transition:opacity .9s ease,transform .9s ease}
-@media(prefers-reduced-motion:reduce){.js .steps:not(.go) li,.js .steps:not(.go) li::before{opacity:1;transform:none}*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv.pre{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv.pre{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -534,13 +534,14 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
 <!-- 6. HOW IT WORKS -->
 <section class="dark" id="how">
   <div class="wrap">
+<div class="steps-track" id="stepsTrack"><div class="steps-stage">
     <div class="sec-head rv"><h2 data-i18n="how_h">How it works</h2><hr class="rule"><p class="lede" data-i18n="how_p">Four calm steps from your first message to hair you love.</p></div>
     <ol class="steps" id="steps">
       <li style="--i:0"><h3 data-i18n="s1h">Consultation and color match</h3><p data-i18n="s1p">We look at your hair, talk about your goals and match shade and texture. It's free.</p></li>
       <li style="--i:1"><h3 data-i18n="s2h">Hair selection</h3><p data-i18n="s2p">I choose the premium Slavic hair, length and amount that fit you.</p></li>
       <li style="--i:2"><h3 data-i18n="s3h">Cold application</h3><p data-i18n="s3p">I place each invisible capsule by hand. No heat is used during application.</p></li>
       <li style="--i:3"><h3 data-i18n="s4h">Care and move-ups</h3><p data-i18n="s4p">You get a care routine. We meet for move-ups so your hair stays neat and healthy.</p></li>
-    </ol>
+    </ol></div></div>
     <div class="section-cta rv"><a class="btn btn-gold" href="https://ig.me/m/rapunzel.iceextension" target="_blank" rel="noopener" data-i18n="cta_start">Start with step one</a></div>
   </div>
 </section>
@@ -805,37 +806,27 @@ if('IntersectionObserver' in window){
 setTimeout(()=>rvs.forEach(el=>el.classList.remove('pre')),4000); // safety: never leave content hidden
 
 
-/* how-it-works animation */
-(()=>{const st=document.getElementById('steps');if(!st)return;
-  const lis=[...st.children];let t=null,k=0,seen=false;
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tick=()=>{lis.forEach((li,i)=>li.classList.toggle('on',i===k));k=(k+1)%lis.length};
-  const start=()=>{if(reduce||t)return;tick();t=setInterval(tick,2600)};
-  const stop=()=>{clearInterval(t);t=null;lis.forEach(li=>li.classList.remove('on'))};
-  if(!('IntersectionObserver' in window)){st.classList.add('go');return}
-  new IntersectionObserver(es=>es.forEach(en=>{
-    if(en.isIntersecting){if(!seen){seen=true;st.classList.add('go');setTimeout(start,lis.length*380+1200)}else start()}
-    else if(seen)stop();
-  }),{threshold:.35}).observe(st);
-  setTimeout(()=>st.classList.add('go'),5000);
-})();
-
-
-/* Instagram DM: Instagram cannot prefill a message from a link, so copy the text to the clipboard */
+/* how it works: scroll-linked highlight; each step lights up in turn while the section is pinned, hue drifts along the way */
 (()=>{
-  const T={en:{hi:"Hello! I'd like to book a free consultation for ICE hair extensions.",vol:v=>` I'm interested in ${v}.`,t:"Message copied",s:"Paste it into the Instagram chat and send."},
-           ru:{hi:"Здравствуйте! Хочу записаться на бесплатную консультацию по наращиванию волос ICE.",vol:v=>` Меня интересует ${v}.`,t:"Сообщение скопировано",s:"Вставьте его в чат Instagram и отправьте."}};
-  const toast=document.getElementById('toast');let tt;
-  const copy=async txt=>{try{await navigator.clipboard.writeText(txt);return true}catch(_){
-    try{const a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}};
-  document.addEventListener('click',async e=>{
-    const a=e.target.closest('a[href^="https://ig.me/"]');if(!a)return;
-    const l=document.documentElement.lang==='ru'?'ru':'en',D=T[l];
-    const card=a.closest('.vol'),h=card&&card.querySelector('h3');
-    const ok=await copy(D.hi+(h?D.vol(h.textContent.trim()):''));
-    if(!ok)return;
-    toast.innerHTML=`<b>${D.t}</b>${D.s}`;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),6000);
-  });
+  const tr=document.getElementById('stepsTrack'),st=document.getElementById('steps');if(!tr||!st)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const lis=[...st.children],N=lis.length;tr.style.setProperty('--n',N);
+  let raf=0;
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const stage=tr.querySelector('.steps-stage');
+  const run=()=>{
+    raf=0;
+    const sticky=getComputedStyle(stage).position==='sticky'?stage:st;
+    const top=parseFloat(getComputedStyle(sticky).top)||0;
+    const off=sticky===stage?0:(()=>{const h=stage.querySelector('.sec-head');return h?h.offsetHeight+parseFloat(getComputedStyle(h).marginBottom||0):0})();
+    const r=tr.getBoundingClientRect(),T=r.height-off-sticky.offsetHeight;
+    const p=T>0?clamp((top-(r.top+off))/T,0,1):1;
+    const x=p*(N-1);
+    lis.forEach((li,i)=>{li.style.setProperty('--w',clamp(1-Math.abs(x-i)/.85,0,1).toFixed(3))});
+    st.style.setProperty('--hue',(42-22*p).toFixed(1));
+  };
+  const req=()=>{if(!raf)raf=requestAnimationFrame(run)};
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);run();
 })();
 
 /* hero video: still frame for reduced motion */
