@@ -251,7 +251,6 @@ tr:last-child th,tr:last-child td{border-bottom:0}
 /* about */
 .about{display:grid;gap:clamp(28px,6vw,70px)}
 @media(min-width:900px){.about{grid-template-columns:.9fr 1.1fr;align-items:center}}
-.about-img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 0;border-radius:6px;border:1px solid var(--gold)}
 .about .story{display:grid;gap:16px}
 .sig{font:italic 500 34px var(--display);color:var(--gold)}
 .certs{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
@@ -259,6 +258,10 @@ tr:last-child th,tr:last-child td{border-bottom:0}
 .makeup{margin-top:10px;padding:20px 22px;border:1px solid rgba(201,168,106,.55);border-radius:6px;display:grid;gap:8px}
 .makeup a{color:var(--gold)}
 
+.about-sec{position:relative;overflow:hidden;isolation:isolate}
+.about-bg{position:absolute;z-index:-1;top:0;right:0;bottom:0;width:64%;height:100%;object-fit:cover;object-position:50% 6%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 42%);mask-image:linear-gradient(90deg,transparent 0,#000 42%)}
+.about-sec .about{grid-template-columns:minmax(0,540px)}
+@media(max-width:899px){.about-bg{width:100%;height:480px;bottom:auto;object-position:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}.about-sec{padding-top:470px}}
 .about-sec .story p{color:var(--muted)}
 .about-sec .certs span{color:var(--muted);border-color:var(--gold-deep)}
 .about-sec .makeup{border-color:rgba(15,27,61,.25)}
@@ -371,8 +374,8 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
 
 <!-- ABOUT (moved to the top) -->
 <section class="alt about-sec" id="about">
+  <img class="about-bg" loading="lazy" decoding="async" src="img/about-elen.webp" width="900" height="1125" alt="Elen, hair extension specialist at Rapunzel Hair, Brooklyn">
   <div class="wrap about">
-    <img class="about-img rv" loading="lazy" decoding="async" src="img/about-elen.webp" width="900" height="1125" alt="Elen, hair extension specialist at Rapunzel Hair, Brooklyn">
     <div class="story rv">
       <h2 data-i18n="ab_h">About me</h2>
       <hr class="rule">
