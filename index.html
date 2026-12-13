@@ -313,7 +313,7 @@ tr:last-child th,tr:last-child td{border-bottom:0}
 .makeup{margin-top:10px;padding:20px 22px;border:1px solid rgba(201,168,106,.55);border-radius:6px;display:grid;gap:8px}
 .makeup a{color:var(--gold)}
 
-.about-sec{position:relative;overflow:hidden;isolation:isolate;padding-block:clamp(36px,5vw,64px)}
+.about-sec{position:relative;overflow:hidden;overflow:clip;isolation:isolate;padding-block:clamp(36px,5vw,64px)}
 .about-bg{position:absolute;z-index:-1;top:0;right:0;bottom:0;width:64%;height:100%;object-fit:cover;object-position:50% 12%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 42%);mask-image:linear-gradient(90deg,transparent 0,#000 42%)}
 .about-sec .about{grid-template-columns:minmax(0,540px)}
 @media(max-width:899px){.about-bg{width:100%;height:400px;bottom:auto;object-position:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}.about-sec{padding-top:405px}}
@@ -333,16 +333,18 @@ details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
 details p{padding:0 44px 26px 0;color:var(--muted)}
 
 /* final */
-.final{background:var(--navy);color:var(--ivory);overflow:hidden}
+.final{background:var(--navy);color:var(--ivory);overflow:hidden;overflow:clip}
 .final::before{content:"";position:absolute;right:-12%;top:-20%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(201,168,106,.22),transparent 65%);pointer-events:none}
 .final-grid{display:grid;gap:clamp(30px,6vw,70px);position:relative}
 .btn-ig{display:inline-flex;align-items:center;gap:10px;padding-inline:26px}
 @media(min-width:900px){.final-grid{grid-template-columns:1fr 1fr;align-items:center}}
 .bk-form{display:grid;gap:18px;padding:clamp(22px,3vw,34px);border:1px solid rgba(201,168,106,.45);border-radius:16px;background:rgba(247,242,234,.06);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .bk-note{font-size:15px;color:rgba(247,242,234,.8)}
+textarea{width:100%;min-height:96px;resize:vertical;border-radius:6px;border:1px solid rgba(247,242,234,.3);background:rgba(15,27,61,.6);color:var(--ivory);font:500 16px/1.5 var(--body);padding:13px 16px}
+textarea::placeholder{color:rgba(247,242,234,.65)}
 input[type=date]{width:100%;min-height:52px;border-radius:6px;border:1px solid rgba(247,242,234,.3);background:rgba(15,27,61,.6);color:var(--ivory);font:500 16px var(--body);padding:0 16px;color-scheme:dark;-webkit-appearance:none;appearance:none}
 input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;filter:invert(.75) sepia(.6) saturate(2.2) hue-rotate(5deg);opacity:.9}
-input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .bk-form .btn{width:100%;justify-content:center}
 form{display:grid;gap:16px;background:rgba(247,242,234,.06);border:1px solid rgba(201,168,106,.5);padding:clamp(22px,4vw,36px);border-radius:8px}
 label{display:grid;gap:7px;font-size:14px;color:rgba(247,242,234,.85)}
@@ -612,6 +614,7 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
       <label for="f-name"><span data-i18n="f_name">Your name</span><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Anna"></label>
       <label for="f-date"><span data-i18n="f_date">Preferred date</span><input id="f-date" name="date" type="date" required></label>
       <label for="f-phone"><span data-i18n="f_phone">Your phone</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+1 (___) ___-____"></label>
+      <label for="f-notes"><span data-i18n="f_notes">Notes</span><textarea id="f-notes" name="notes" rows="3" maxlength="500" data-i18n-ph="f_notes_ph" placeholder="Anything I should know: hair length, desired volume, questions"></textarea></label>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;opacity:0">
       <button class="btn btn-gold" type="submit" id="f-send" data-i18n="f_send">Send request</button>
       <p class="form-msg" id="msg" role="status" aria-live="polite"></p>
@@ -705,7 +708,7 @@ q4:"Как часто нужна коррекция?",a4:"Волосы отра�
 q5:"Можно ли плавать, ходить в зал и пользоваться утюжком?",a5:"Да, со простыми правилами. После хлорки или соли промойте и просушите волосы, на тренировке собирайте их, а горячие приборы держите подальше от капсул. Всё объясню на приёме.",
 q6:"Как за этим ухаживать?",a6:"Расчёсывайте мягкой щёткой от кончиков вверх, используйте бессульфатные средства и не наносите кондиционер на корни. Вы получите короткую памятку по уходу.",
 faq_cta_note:"Остались вопросы? Спросите на консультации.",
-f_h:"Запишитесь на <em>бесплатную консультацию</em>",f_p:"Подберём длину, объём и цвет под ваши волосы. Без давления и обязательств.",dm:"Написать в Instagram",f_or:"Удобнее в мессенджере? Напишите мне:",f_note:"Выберите желаемую дату и оставьте контакты. Это заявка, а не окончательная запись: с вами свяжутся, чтобы подтвердить дату и время.",f_name:"Ваше имя",f_date:"Желаемая дата",f_phone:"Ваш телефон",f_send:"Отправить заявку",
+f_h:"Запишитесь на <em>бесплатную консультацию</em>",f_p:"Подберём длину, объём и цвет под ваши волосы. Без давления и обязательств.",dm:"Написать в Instagram",f_or:"Удобнее в мессенджере? Напишите мне:",f_note:"Выберите желаемую дату и оставьте контакты. Это заявка, а не окончательная запись: с вами свяжутся, чтобы подтвердить дату и время.",f_notes:"Заметки",f_notes_ph:"Всё, что стоит знать: длина волос, желаемый объём, вопросы",f_name:"Ваше имя",f_date:"Желаемая дата",f_phone:"Ваш телефон",f_send:"Отправить заявку",
 
 ft_visit:"Приходите в студию",map:"Шипсхед-Бей, Бруклин",map_open:"Открыть в Google Maps"
 };
@@ -721,6 +724,7 @@ function setLang(l){
   {const w=document.getElementById('waLink');if(w)w.href='https://wa.me/19175997731?text='+encodeURIComponent(l==='ru'?'Здравствуйте! Хочу записаться на бесплатную консультацию по наращиванию волос ICE.':"Hello! I'd like to book a free consultation for ICE hair extensions.")}
   {const r=l==='ru',t=document.getElementById('toTop'),bg=document.getElementById('burger');if(t)t.setAttribute('aria-label',r?'Наверх':'Back to top');if(bg)bg.setAttribute('aria-label',r?(bg.getAttribute('aria-expanded')==='true'?'Закрыть меню':'Меню'):(bg.getAttribute('aria-expanded')==='true'?'Close menu':'Menu'))}
   document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;const v=dict[k]!==undefined?dict[k]:EN[k];if(v!==undefined)el.innerHTML=v;});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{if(!el.dataset.phEn)el.dataset.phEn=el.placeholder;el.placeholder=l==='ru'&&RU[el.dataset.i18nPh]?RU[el.dataset.i18nPh]:el.dataset.phEn});
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
   document.title=META[l].title;
   document.querySelector('meta[name=description]').content=META[l].desc;
@@ -924,7 +928,7 @@ const FORM_EMAIL=""; // <- put the e-mail that should receive requests, e.g. "na
     try{
       const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(FORM_EMAIL),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
         body:JSON.stringify({_subject:'New booking request: '+name+', '+pretty,_template:'table',_captcha:'false',_honey:'',
-          'Name':name,'Preferred date':pretty,'Phone':phone,'Site language':document.documentElement.lang})});
+          'Name':name,'Preferred date':pretty,'Phone':phone,...(f.notes.value.trim()?{'Notes':f.notes.value.trim()}:{}),'Site language':document.documentElement.lang})});
       const j=await r.json().catch(()=>({}));
       if(!r.ok||j.success==='false')throw 0;
       msg.textContent=L.ok;f.reset();
