@@ -329,12 +329,12 @@ footer{background:#0a1330;color:rgba(247,242,234,.8);padding-block:clamp(48px,8v
 footer h3{font-size:24px;color:var(--gold);margin-bottom:10px}
 footer a{color:var(--ivory)}
 footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
-.map{min-height:230px;border-radius:6px;border:1px solid rgba(201,168,106,.5);background:
-  repeating-linear-gradient(0deg,transparent 0 38px,rgba(201,168,106,.12) 38px 39px),
-  repeating-linear-gradient(90deg,transparent 0 38px,rgba(201,168,106,.12) 38px 39px),#12204a;
-  display:grid;place-items:center;text-align:center;padding:20px;text-decoration:none;color:var(--ivory);gap:8px}
-.map b{font:500 22px var(--display)}
-.pin{width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--gold);margin:0 auto 4px}
+.map{position:relative;min-height:260px;border-radius:8px;border:1px solid rgba(201,168,106,.5);background:#12204a url("img/map.webp") center/cover no-repeat;display:flex;align-items:flex-end;text-decoration:none;color:var(--ivory);overflow:hidden;transition:border-color .3s}
+.map:hover{border-color:var(--gold)}
+.map>span{display:block;width:100%;padding:44px 18px 16px;background:linear-gradient(0deg,rgba(15,27,61,.95),rgba(15,27,61,.75) 55%,transparent);font-size:14px}
+.map b{font:500 20px var(--display);color:var(--ivory)}
+.map>span>span{color:var(--gold)}
+.map:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .logo-foot{width:96px;height:96px;border-radius:50%;margin-bottom:16px}
 .copy{margin-top:40px;padding-top:20px;border-top:1px solid rgba(201,168,106,.25);font-size:13px;color:rgba(247,242,234,.55)}
 
@@ -592,7 +592,7 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
       </div>
       <!-- MAP: on the live site, swap this card for the Google Maps iframe:
            <iframe title="Rapunzel Hair on Google Maps" loading="lazy" width="100%" height="260" style="border:0" src="https://www.google.com/maps?q=1414+Sheepshead+Bay+Rd+Brooklyn+NY&output=embed"></iframe> -->
-      <a class="map" href="https://www.google.com/maps/search/?api=1&query=1414+Sheepshead+Bay+Rd+Brooklyn+NY" target="_blank" rel="noopener"><span><i class="pin"></i><b style="display:block" data-i18n="map">Sheepshead Bay, Brooklyn</b><span data-i18n="map_open">Open in Google Maps</span></span></a>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=1414+Sheepshead+Bay+Rd+Brooklyn+NY" target="_blank" rel="noopener"><span><b style="display:block" data-i18n="map">Sheepshead Bay, Brooklyn</b><span data-i18n="map_open">Open in Google Maps</span></span></a>
     </div>
     <p class="copy">© Rapunzel Hair · ICE Extension · Hair by Elen · Brooklyn, NY</p>
   </div>
