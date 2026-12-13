@@ -133,14 +133,9 @@ header.top.solid{background:rgba(15,27,61,.94);backdrop-filter:blur(10px);box-sh
 /* hero */
 .hero{background:var(--navy);color:var(--ivory);min-height:min(100svh,860px);display:flex;align-items:center;padding-top:110px;padding-bottom:70px;overflow:hidden;isolation:isolate}
 .hero-media{position:absolute;inset:0;z-index:-2}
-.hero-media video{width:100%;height:100%;object-fit:cover;object-position:70% center}
-.ph-video{position:absolute;inset:0;background:
-  radial-gradient(ellipse 28% 62% at 76% 52%,rgba(201,168,106,.55),transparent 70%),
-  radial-gradient(ellipse 40% 80% at 80% 60%,#6b5436 0%,transparent 70%),
-  linear-gradient(160deg,#1b2a57,#0F1B3D 60%)}
-.ph-video span{position:absolute;right:var(--gutter);bottom:24px;max-width:300px;font-size:12px;line-height:1.45;color:rgba(247,242,234,.65);text-align:right;border:1px dashed rgba(201,168,106,.55);padding:10px 14px;border-radius:10px}
+.hero-media video{position:absolute;top:0;right:0;height:100%;width:min(82%,1500px);object-fit:cover;object-position:50% 20%;opacity:.55;transform:scale(1.14);transform-origin:0 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,27,61,.94) 0%,rgba(15,27,61,.78) 45%,rgba(15,27,61,.25) 100%)}
-@media(max-width:700px){.hero::after{background:linear-gradient(180deg,rgba(15,27,61,.55),rgba(15,27,61,.9))}.ph-video span{display:none}}
+@media(max-width:700px){.hero::after{background:linear-gradient(180deg,rgba(15,27,61,.1) 0%,rgba(15,27,61,.35) 35%,rgba(15,27,61,.92) 72%)}.hero-media video{width:100%;opacity:.7;object-position:58% 0;transform:none;-webkit-mask-image:none;mask-image:none}}
 .hero h1{max-width:14ch}
 .hero h1 em{color:var(--gold)}
 .hero p.sub{margin-top:24px;font-size:clamp(16px,2vw,19px);max-width:46ch;color:rgba(247,242,234,.86)}
@@ -331,9 +326,10 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
 <!-- 1. HERO -->
 <section class="hero" id="hero">
   <div class="hero-media">
-    <!-- HERO VIDEO: compressed MP4/WebM, 1080p, under 3 MB, woman with long glossy hair on the RIGHT, empty space on the left.
-         <video autoplay muted loop playsinline preload="metadata" poster="media/hero-poster.webp"><source src="media/hero.webm" type="video/webm"><source src="media/hero.mp4" type="video/mp4"></video> -->
-    <div class="ph-video"><span data-i18n="ph_hero">Hero video slot: woman with long glossy hair on the right, muted loop, under 3 MB (MP4 + WebM, poster in WebP).</span></div>
+    <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="media/hero-poster.webp" aria-hidden="true" tabindex="-1">
+      <source src="media/hero.webm" type="video/webm">
+      <source src="media/hero.mp4" type="video/mp4">
+    </video>
   </div>
   <div class="wrap">
     <h1 class="rv"><span data-i18n="h1">Invisible extensions. <em>Unforgettable hair.</em></span></h1>
@@ -726,6 +722,10 @@ if('IntersectionObserver' in window){
   rvs.forEach(el=>io.observe(el));
 }
 setTimeout(()=>rvs.forEach(el=>el.classList.remove('pre')),4000); // safety: never leave content hidden
+
+/* hero video: still frame for reduced motion */
+const hv=document.getElementById('heroVideo');
+if(hv&&matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause()}
 
 /* init */
 let start='en';try{start=localStorage.getItem('rh-lang')||((navigator.language||'').startsWith('ru')?'ru':'en')}catch(e){}
