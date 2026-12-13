@@ -239,7 +239,7 @@ tr:last-child th,tr:last-child td{border-bottom:0}
 /* about */
 .about{display:grid;gap:clamp(28px,6vw,70px)}
 @media(min-width:900px){.about{grid-template-columns:.9fr 1.1fr;align-items:center}}
-.about-img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;border:1px solid var(--gold)}
+.about-img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 0;border-radius:6px;border:1px solid var(--gold)}
 .about .story{display:grid;gap:16px}
 .sig{font:italic 500 34px var(--display);color:var(--gold)}
 .certs{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
@@ -365,7 +365,7 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
 <!-- ABOUT (moved to the top) -->
 <section class="alt about-sec" id="about">
   <div class="wrap about">
-    <img class="about-img rv" loading="lazy" decoding="async" src="img/about-elen.webp" width="900" height="945" alt="Elen placing invisible ICE capsules on a client's hair in the Brooklyn studio">
+    <img class="about-img rv" loading="lazy" decoding="async" src="img/about-elen.webp" width="900" height="1125" alt="Elen, hair extension specialist at Rapunzel Hair, Brooklyn">
     <div class="story rv">
       <h2 data-i18n="ab_h">About me</h2>
       <hr class="rule">
