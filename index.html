@@ -250,9 +250,23 @@ tr:last-child th,tr:last-child td{border-bottom:0}
 .steps{list-style:none;display:grid;gap:0;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:6px 18px;padding:28px 0;border-top:1px solid rgba(201,168,106,.45)}
 .steps li:last-child{border-bottom:1px solid rgba(201,168,106,.45)}
-.steps li::before{content:counter(s);font:italic 400 56px/1 var(--display);color:var(--gold);grid-row:span 2}
+.steps li{position:relative}
+.steps li::before{content:counter(s);font:italic 400 56px/1 var(--display);color:var(--gold);grid-row:span 2;transform-origin:0 60%;transition:transform .6s cubic-bezier(.22,1,.36,1),text-shadow .6s,color .6s}
+.steps li::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),rgba(201,168,106,.25));transform:scaleX(0);transform-origin:0 50%;opacity:0;pointer-events:none}
+.steps li.on::before{transform:scale(1.14);text-shadow:0 0 26px rgba(201,168,106,.65);color:#E3C98F}
+.steps li h3,.steps li p{transition:color .6s}
+.steps li.on h3{color:var(--gold)}
+.js .steps:not(.go) li{opacity:0;transform:translateY(26px)}
+.js .steps:not(.go) li::before{transform:scale(.4);opacity:0}
+.steps.go li{transition:opacity .8s ease calc(var(--i)*.38s),transform .8s cubic-bezier(.22,1,.36,1) calc(var(--i)*.38s)}
+.steps.go li::before{animation:stepPop .7s cubic-bezier(.34,1.56,.64,1) calc(var(--i)*.38s + .15s) backwards}
+.steps.go li.on::before{animation:none}
+@keyframes stepPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes stepLine{from{transform:scaleX(0);opacity:1}to{transform:scaleX(1);opacity:1}}
+@media(min-width:900px){.steps li::after{opacity:1}.steps.go li::after{transform:scaleX(1)}.steps.go li::after{animation:stepLine .9s cubic-bezier(.22,1,.36,1) calc(var(--i)*.38s + .1s) backwards}.steps li.on::after{box-shadow:0 0 14px rgba(201,168,106,.8)}}
+@media(max-width:899px){.steps li::after{top:-1px;opacity:1}.steps.go li::after{animation:stepLine .9s cubic-bezier(.22,1,.36,1) calc(var(--i)*.38s + .1s) backwards}.steps li:not(.on)::after{transform:scaleX(1);opacity:0}.steps li.on::after{opacity:1;transform:scaleX(1)}}
 .steps p{color:rgba(247,242,234,.8);font-size:16px}
-@media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr);gap:28px}.steps li{grid-template-columns:1fr;border:0;border-top:1px solid var(--gold);padding-top:22px}.steps li:last-child{border-bottom:0}.steps li::before{grid-row:auto;margin-bottom:8px}}
+@media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr);gap:28px}.steps li{grid-template-columns:1fr;border:0;border-top:1px solid rgba(201,168,106,.18);padding-top:22px}.steps li:last-child{border-bottom:0}.steps li::before{grid-row:auto;margin-bottom:8px}}
 
 /* reviews */
 .rev-top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
@@ -331,7 +345,7 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
 .rv{opacity:1;transform:none}
 .js .rv.pre{opacity:0;transform:translateY(18px)}
 .rv{transition:opacity .9s ease,transform .9s ease}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv.pre{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.js .steps:not(.go) li,.js .steps:not(.go) li::before{opacity:1;transform:none}*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv.pre{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -520,11 +534,11 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
 <section class="dark" id="how">
   <div class="wrap">
     <div class="sec-head rv"><h2 data-i18n="how_h">How it works</h2><hr class="rule"><p class="lede" data-i18n="how_p">Four calm steps from your first message to hair you love.</p></div>
-    <ol class="steps rv">
-      <li><h3 data-i18n="s1h">Consultation and color match</h3><p data-i18n="s1p">We look at your hair, talk about your goals and match shade and texture. It's free.</p></li>
-      <li><h3 data-i18n="s2h">Hair selection</h3><p data-i18n="s2p">I choose the premium Slavic hair, length and amount that fit you.</p></li>
-      <li><h3 data-i18n="s3h">Cold application</h3><p data-i18n="s3p">I place each invisible capsule by hand. No heat touches your hair.</p></li>
-      <li><h3 data-i18n="s4h">Care and move-ups</h3><p data-i18n="s4p">You get a care routine. We meet for move-ups so your hair stays neat and healthy.</p></li>
+    <ol class="steps" id="steps">
+      <li style="--i:0"><h3 data-i18n="s1h">Consultation and color match</h3><p data-i18n="s1p">We look at your hair, talk about your goals and match shade and texture. It's free.</p></li>
+      <li style="--i:1"><h3 data-i18n="s2h">Hair selection</h3><p data-i18n="s2p">I choose the premium Slavic hair, length and amount that fit you.</p></li>
+      <li style="--i:2"><h3 data-i18n="s3h">Cold application</h3><p data-i18n="s3p">I place each invisible capsule by hand. No heat touches your hair.</p></li>
+      <li style="--i:3"><h3 data-i18n="s4h">Care and move-ups</h3><p data-i18n="s4p">You get a care routine. We meet for move-ups so your hair stays neat and healthy.</p></li>
     </ol>
     <div class="section-cta rv"><a class="btn btn-gold" href="#book" data-i18n="cta_start">Start with step one</a></div>
   </div>
@@ -848,6 +862,22 @@ if('IntersectionObserver' in window){
   rvs.forEach(el=>io.observe(el));
 }
 setTimeout(()=>rvs.forEach(el=>el.classList.remove('pre')),4000); // safety: never leave content hidden
+
+
+/* how-it-works animation */
+(()=>{const st=document.getElementById('steps');if(!st)return;
+  const lis=[...st.children];let t=null,k=0,seen=false;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tick=()=>{lis.forEach((li,i)=>li.classList.toggle('on',i===k));k=(k+1)%lis.length};
+  const start=()=>{if(reduce||t)return;tick();t=setInterval(tick,2600)};
+  const stop=()=>{clearInterval(t);t=null;lis.forEach(li=>li.classList.remove('on'))};
+  if(!('IntersectionObserver' in window)){st.classList.add('go');return}
+  new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting){if(!seen){seen=true;st.classList.add('go');setTimeout(start,lis.length*380+1200)}else start()}
+    else if(seen)stop();
+  }),{threshold:.35}).observe(st);
+  setTimeout(()=>st.classList.add('go'),5000);
+})();
 
 /* hero video: still frame for reduced motion */
 const hv=document.getElementById('heroVideo');
