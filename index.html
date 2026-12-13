@@ -725,6 +725,8 @@ setTimeout(()=>rvs.forEach(el=>el.classList.remove('pre')),4000); // safety: nev
 
 /* hero video: still frame for reduced motion */
 const hv=document.getElementById('heroVideo');
+const HERO_SPEED=0.6; // 1 = original speed; lower = slower
+if(hv){const slow=()=>{hv.playbackRate=HERO_SPEED};slow();hv.addEventListener('loadedmetadata',slow);hv.addEventListener('play',slow)}
 if(hv&&matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause()}
 
 /* init */
