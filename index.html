@@ -247,6 +247,10 @@ tr:last-child th,tr:last-child td{border-bottom:0}
 .makeup{margin-top:10px;padding:20px 22px;border:1px solid rgba(201,168,106,.55);border-radius:6px;display:grid;gap:8px}
 .makeup a{color:var(--gold)}
 
+.about-sec .story p{color:var(--muted)}
+.about-sec .certs span{color:var(--muted);border-color:var(--gold-deep)}
+.about-sec .makeup{border-color:rgba(15,27,61,.25)}
+.about-sec .makeup a,.about-sec .sig{color:var(--gold-deep)}
 /* faq */
 .faq{max-width:820px}
 details{border-top:1px solid rgba(15,27,61,.2)}
@@ -310,10 +314,10 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
       <span><b>RAPUNZEL HAIR</b><small>ICE EXTENSION</small></span>
     </a>
     <nav class="nav-links" aria-label="Main">
+      <a href="#about" data-i18n="nav_about">Meet Elen</a>
       <a href="#results" data-i18n="nav_results">Results</a>
       <a href="#ice" data-i18n="nav_ice">ICE method</a>
       <a href="#volume" data-i18n="nav_volume">Prices</a>
-      <a href="#about" data-i18n="nav_about">About Elen</a>
       <a href="#faq" data-i18n="nav_faq">FAQ</a>
     </nav>
     <div class="nav-right">
@@ -357,6 +361,24 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
     </ul>
   </div>
 </div>
+
+<!-- ABOUT (moved to the top) -->
+<section class="alt about-sec" id="about">
+  <div class="wrap about">
+    <img class="about-img rv" loading="lazy" decoding="async" src="img/about-elen.webp" width="900" height="945" alt="Elen placing invisible ICE capsules on a client's hair in the Brooklyn studio">
+    <div class="story rv">
+      <h2 data-i18n="ab_h">Nice to meet you, I'm Elen</h2>
+      <hr class="rule">
+      <p data-i18n="ab_p1">I started Rapunzel Hair because I wanted every woman to have long, thick hair without worrying that anyone could tell, or that her own hair would pay for it.</p>
+      <p data-i18n="ab_p2">That's why I work with the cold ICE method and the smallest invisible capsules. I take my time. Every head is different, and I never rush a color match.</p>
+      <p data-i18n="ab_p3">[Add your personal story here: how you started, years of experience, what you love about this work.]</p>
+      <div class="certs"><span data-i18n="cert">[Certificate / training 1]</span><span data-i18n="cert">[Certificate / training 2]</span></div>
+      <div class="makeup"><h3 data-i18n="mk_h">Hair & makeup</h3><p data-i18n="mk_p">Getting ready for an event? I also do hair styling and makeup. See the portfolio:</p><a href="https://instagram.com/belousovastyle.nyc" target="_blank" rel="noopener">@belousovastyle.nyc</a></div>
+      <div class="sig">Elen</div>
+      <div class="cta-row" style="margin-top:6px"><a class="btn btn-gold" href="#book" data-i18n="cta_meet">Meet me at a free consultation</a></div>
+    </div>
+  </div>
+</section>
 
 <!-- 3. BEFORE / AFTER -->
 <section class="dark" id="results">
@@ -489,23 +511,6 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
   </div>
 </section>
 
-<!-- 8. ABOUT -->
-<section class="dark" id="about">
-  <div class="wrap about">
-    <img class="about-img rv" loading="lazy" decoding="async" src="img/about-elen.webp" width="900" height="945" alt="Elen placing invisible ICE capsules on a client's hair in the Brooklyn studio">
-    <div class="story rv">
-      <h2 data-i18n="ab_h">Hi, I'm Elen</h2>
-      <hr class="rule">
-      <p data-i18n="ab_p1">I started Rapunzel Hair because I wanted every woman to have long, thick hair without worrying that anyone could tell, or that her own hair would pay for it.</p>
-      <p data-i18n="ab_p2">That's why I work with the cold ICE method and the smallest invisible capsules. I take my time. Every head is different, and I never rush a color match.</p>
-      <p data-i18n="ab_p3">[Add your personal story here: how you started, years of experience, what you love about this work.]</p>
-      <div class="certs"><span data-i18n="cert">[Certificate / training 1]</span><span data-i18n="cert">[Certificate / training 2]</span></div>
-      <div class="makeup"><h3 data-i18n="mk_h">Hair & makeup</h3><p data-i18n="mk_p">Getting ready for an event? I also do hair styling and makeup. See the portfolio:</p><a href="https://instagram.com/belousovastyle.nyc" target="_blank" rel="noopener">@belousovastyle.nyc</a></div>
-      <div class="sig">Elen</div>
-      <div class="cta-row" style="margin-top:6px"><a class="btn btn-gold" href="#book" data-i18n="cta_meet">Meet me at a free consultation</a></div>
-    </div>
-  </div>
-</section>
 
 <!-- 9. FAQ -->
 <section id="faq">
@@ -586,7 +591,7 @@ document.documentElement.classList.add('js');
 
 /* ---------- i18n ---------- */
 const RU = {
-nav_results:"Результаты",nav_ice:"Метод ICE",nav_volume:"Цены",nav_about:"Об Элен",nav_faq:"Вопросы",
+nav_results:"Результаты",nav_ice:"Метод ICE",nav_volume:"Цены",nav_about:"Знакомство",nav_faq:"Вопросы",
 cta_book_short:"Записаться",cta_book:"Записаться на бесплатную консультацию",cta_see:"Смотреть результаты",
 h1:"Невидимое наращивание. <em>Незабываемые волосы.</em>",
 hero_sub:"Холодное наращивание ICE на невидимых капсулах · 100% славянские волосы · Бруклин, Нью-Йорк",
@@ -625,7 +630,7 @@ s4h:"Уход и коррекции",s4p:"Вы получаете рекомен
 cta_start:"Начать с первого шага",
 rev_h:"Что говорят клиентки",rev_p:"Живые слова реальных клиенток, прямо из Instagram.",flag:"ЗАГЛУШКА · замените реальным отзывом",ph_rev:"Место для фото клиентки",
 rev_ig:"Больше отзывов в Instagram",rev_note:"2000+ подписчиков · 480+ публикаций с реальными результатами",
-ab_h:"Привет, я Элен",ab_p1:"Я создала Rapunzel Hair, чтобы у каждой женщины были длинные густые волосы, и чтобы не нужно было переживать, что это заметно или что пострадают свои волосы.",
+ab_h:"Рада знакомству, я Элен",ab_p1:"Я создала Rapunzel Hair, чтобы у каждой женщины были длинные густые волосы, и чтобы не нужно было переживать, что это заметно или что пострадают свои волосы.",
 ab_p2:"Поэтому я работаю холодным методом ICE и самыми маленькими невидимыми капсулами. Я не спешу. Каждая голова особенная, и подбор цвета я никогда не тороплю.",
 ab_p3:"[Добавьте вашу личную историю: как начали, опыт, что любите в этой работе.]",
 cert:"[Сертификат / обучение]",ph_about:"Место для фото: Элен за работой в студии, при естественном свете",
