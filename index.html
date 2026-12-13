@@ -59,7 +59,7 @@
   --navy:#0F1B3D;
   --navy-2:#182650;
   --gold:#C9A86A;
-  --gold-deep:#9A7B3E;
+  --gold-deep:#7A5C1E;
   --ivory:#F7F2EA;
   --ivory-2:#EFE7DA;
   --ink:#1A2340;
@@ -124,9 +124,9 @@ header.top.solid{background:rgba(15,27,61,.94);backdrop-filter:blur(10px);box-sh
 .nav-links a:hover{color:var(--gold)}
 .nav-right{display:flex;align-items:center;gap:12px}
 .lang{display:flex;border:1px solid rgba(201,168,106,.6);border-radius:999px;overflow:hidden}
-.lang button{background:none;border:0;color:var(--ivory);font:600 12px var(--body);padding:8px 12px;cursor:pointer;letter-spacing:.08em}
+.lang button{background:none;border:0;color:var(--ivory);font:600 12px var(--body);min-height:44px;min-width:44px;padding:0 12px;cursor:pointer;letter-spacing:.08em}
 .lang button[aria-pressed="true"]{background:var(--gold);color:var(--navy)}
-.nav .btn{min-height:42px;padding:0 20px;font-size:13px;display:none}
+.nav .btn{min-height:44px;padding:0 20px;font-size:13px;display:none}
 @media(min-width:900px){.nav-links{display:flex}.nav .btn{display:inline-flex}}
 
 /* hero */
@@ -164,7 +164,7 @@ header.top.solid{background:rgba(15,27,61,.94);backdrop-filter:blur(10px);box-sh
 .ba-before{background:radial-gradient(ellipse 40% 55% at 50% 40%,rgba(255,255,255,.18),transparent 70%),linear-gradient(170deg,#3a3d4a,#5e6270 60%,#7c8090);clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
 .ba-before small{margin-right:auto}
 .ba-after{justify-content:flex-end}
-.ba-tag{position:absolute;top:14px;z-index:2;font:600 11px var(--body);letter-spacing:.12em;background:rgba(15,27,61,.75);color:var(--ivory);padding:5px 10px;border-radius:999px}
+.ba-tag{position:absolute;top:14px;z-index:2;font:600 12px var(--body);letter-spacing:.12em;background:rgba(15,27,61,.75);color:var(--ivory);padding:5px 10px;border-radius:999px}
 .ba-tag.l{left:14px}.ba-tag.r{right:14px;background:var(--gold);color:var(--navy)}
 .ba-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:var(--ivory);z-index:3;transform:translateX(-1px);pointer-events:none}
 .ba-handle::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;background:var(--navy);border:1.5px solid var(--gold);box-shadow:0 4px 16px rgba(0,0,0,.35);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A86A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E");background-size:24px;background-position:center;background-repeat:no-repeat}
@@ -234,7 +234,7 @@ tr:last-child th,tr:last-child td{border-bottom:0}
 .rev .ph{aspect-ratio:1/1;border-radius:4px}
 .rev blockquote{font:italic 400 22px/1.35 var(--display);color:var(--navy)}
 .rev cite{font-style:normal;font-size:13px;color:var(--muted)}
-.placeholder-flag{display:inline-block;font:700 11px var(--body);letter-spacing:.06em;background:var(--ivory-2);color:var(--gold-deep);padding:3px 9px;border-radius:999px}
+.placeholder-flag{display:inline-block;font:700 12px var(--body);letter-spacing:.06em;background:var(--ivory-2);color:var(--gold-deep);padding:3px 9px;border-radius:999px}
 
 /* about */
 .about{display:grid;gap:clamp(28px,6vw,70px)}
@@ -266,7 +266,7 @@ form{display:grid;gap:16px;background:rgba(247,242,234,.06);border:1px solid rgb
 label{display:grid;gap:7px;font-size:14px;color:rgba(247,242,234,.85)}
 input[type=text],input[type=tel],select{width:100%;min-height:52px;border-radius:6px;border:1px solid rgba(247,242,234,.3);background:rgba(15,27,61,.6);color:var(--ivory);font:500 16px var(--body);padding:0 16px}
 select option{color:#000}
-input::placeholder{color:rgba(247,242,234,.45)}
+input::placeholder{color:rgba(247,242,234,.65)}
 .form-msg{font-size:14px;color:var(--gold);min-height:1.4em}
 .alt-cta{display:flex;flex-wrap:wrap;gap:12px}
 .fine{font-size:13px;color:rgba(247,242,234,.6)}
@@ -349,10 +349,10 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
 <div class="trust" aria-label="Why clients choose ICE">
   <div class="wrap">
     <ul>
-      <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9" stroke-dasharray="2 3"/></svg><span data-i18n="t1">Invisible capsules</span></li>
-      <li><svg viewBox="0 0 24 24"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg><span data-i18n="t2">No heat on your hair</span></li>
-      <li><svg viewBox="0 0 24 24"><path d="M6 21c0-8 2-14 6-18 4 4 6 10 6 18"/></svg><span data-i18n="t3">100% Slavic hair</span></li>
-      <li><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span data-i18n="t4">3–4 months of wear</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9" stroke-dasharray="2 3"/></svg><span data-i18n="t1">Invisible capsules</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg><span data-i18n="t2">No heat on your hair</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21c0-8 2-14 6-18 4 4 6 10 6 18"/></svg><span data-i18n="t3">100% Slavic hair</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span data-i18n="t4">3–4 months of wear</span></li>
     </ul>
   </div>
 </div>
@@ -361,7 +361,7 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
 <section class="dark" id="results">
   <div class="wrap">
     <div class="sec-head rv">
-      <h2 data-i18n="ba_h">See the difference <em>for yourself</em></h2>
+      <h2 data-i18n="ba_h">See the difference for yourself</h2>
       <hr class="rule">
       <p class="lede" data-i18n="ba_p">Drag the line on each photo. Every result here is a real client of mine, done with the cold ICE method.</p>
     </div>
@@ -378,7 +378,7 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
 <section id="ice">
   <div class="wrap why-grid">
     <div class="rv">
-      <h2 data-i18n="why_h">Why ICE feels like <em>your own hair</em></h2>
+      <h2 data-i18n="why_h">Why ICE feels like your own hair</h2>
       <hr class="rule">
       <p class="lede" data-i18n="why_p">ICE is a cold method. I attach each strand with a tiny invisible capsule, without heating your hair or using glue.</p>
       <div class="points">
@@ -410,7 +410,7 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
 <section class="alt" id="volume">
   <div class="wrap">
     <div class="sec-head rv">
-      <h2 data-i18n="v_h">Choose your <em>volume</em></h2>
+      <h2 data-i18n="v_h">Choose your volume</h2>
       <hr class="rule">
       <p class="lede" data-i18n="v_p">Three packages, clear prices. The price depends on the length of the hair. At your free consultation we pick the exact amount for your head.</p>
     </div>
@@ -536,10 +536,10 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
     </div>
     <form id="form" class="rv" novalidate>
       <label for="f-name"><span data-i18n="l_name">Your name</span><input id="f-name" name="name" type="text" autocomplete="name" required></label>
-      <label for="f-phone"><span data-i18n="l_phone">Phone</span><input id="f-phone" name="phone" type="tel" autocomplete="tel" required placeholder="(___) ___-____"></label>
+      <label for="f-phone"><span data-i18n="l_phone">Phone</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(___) ___-____"></label>
       <label for="f-vol"><span data-i18n="l_vol">Desired volume</span>
         <select id="f-vol" name="volume"><option value="Not sure yet" data-i18n="o0">Not sure yet</option><option value="Minimal Volume" data-i18n="v1h">Minimal Volume</option><option value="Natural Volume" data-i18n="v2h">Natural Volume</option><option value="Double Volume" data-i18n="v3h">Double Volume</option></select></label>
-      <button class="btn btn-gold" type="submit" data-i18n="submit">Book my free consultation</button>
+      <button class="btn btn-gold" type="submit" data-i18n="submit">Book a free consultation</button>
       <p class="form-msg" id="msg" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -590,9 +590,9 @@ hero_sub:"Холодное наращивание ICE на невидимых к
 offer:"Бесплатная консультация · подберём длину, объём и цвет под ваши волосы",
 ph_hero:"Место для видео: девушка с длинными блестящими волосами справа, без звука, цикл до 3 МБ.",
 t1:"Невидимые капсулы",t2:"Без нагрева ваших волос",t3:"100% славянские волосы",t4:"Носка 3–4 месяца",
-ba_h:"Посмотрите разницу <em>своими глазами</em>",ba_p:"Двигайте линию на каждом фото. Все результаты здесь реальных клиенток, сделаны холодным методом ICE.",
+ba_h:"Посмотрите разницу своими глазами",ba_p:"Двигайте линию на каждом фото. Все результаты здесь реальных клиенток, сделаны холодным методом ICE.",
 ba_hint:"На телефоне листайте вбок, чтобы увидеть больше работ.",ba_cta_note:"Хотите так же? Спланируем ваш образ.",
-why_h:"Почему ICE ощущается как <em>ваши собственные волосы</em>",
+why_h:"Почему ICE ощущается как ваши собственные волосы",
 why_p:"ICE — холодный метод. Каждую прядь я крепню крошечной невидимой капсулой, без нагрева и клея.",
 w1h:"Что это",w1p:"Холодное наращивание. Маленькая капсула держит прядь премиальных волос у корня. Горячие приборы не касаются ваших волос.",
 w2h:"Невидимо и плоско",w2p:"Капсулы маленькие, плоские и подобраны под ваш оттенок, поэтому ложатся близко к коже и растворяются в волосах.",
@@ -605,7 +605,7 @@ r3:"Как выглядит",r3a:"Маленькие, плоские, под ц�
 r4:"Носка",r4a:"3–4 месяца",r4b:"Зависит от метода и ухода",r4c:"Зависит от метода и ухода",
 tbl_note:"Общее сравнение распространённых методов. На консультации мы узнаем, что подходит именно вам.",
 why_cta_note:"Задайте мне любой вопрос о методе.",
-v_h:"Выберите свой <em>объём</em>",v_p:"Три пакета, прозрачные цены. Цена зависит от длины волос. На бесплатной консультации мы точно подберём количество волос.",
+v_h:"Выберите свой объём",v_p:"Три пакета, прозрачные цены. Цена зависит от длины волос. На бесплатной консультации мы точно подберём количество волос.",
 ph_v1:"Место для фото: результат Minimal Volume",ph_v2:"Место для фото: результат Natural Volume",ph_v3:"Место для фото: результат Double Volume",
 v1h:"Minimal Volume",v1w:"Для тонких волос или первого наращивания. Добавляет мягкую длину и немного густоты.",
 v2h:"Natural Volume",v2w:"Для ежедневной густоты и длины, которая выглядит как ваша.",
@@ -677,7 +677,7 @@ function buildBA(l){
   }
   g.querySelectorAll('.ba-frame').forEach(f=>{
     const r=f.querySelector('input');
-    r.addEventListener('input',()=>f.style.setProperty('--pos',r.value+'%'));
+    const vt=()=>{r.setAttribute('aria-valuetext',`${r.value}% ${L.b}`);f.style.setProperty('--pos',r.value+'%')};r.addEventListener('input',vt);vt();
   });
 }
 /* Real photos: replace each .ba-after/.ba-before gradient with <img loading="lazy" src="img/ba-N-after.webp" alt="Hair extensions in Brooklyn: after"> */
