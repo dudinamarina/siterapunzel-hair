@@ -162,10 +162,7 @@ header.top.solid{background:rgba(15,27,61,.94);backdrop-filter:blur(10px);box-sh
 @media(min-width:800px){.trust ul{grid-template-columns:repeat(4,1fr)}.trust li{flex-direction:row;text-align:left;gap:12px;justify-content:center;padding:30px 8px;border-top:0}.trust li:nth-child(odd){border-left:1px solid rgba(201,168,106,.28)}.trust li:first-child{border-left:0}}
 
 /* before/after */
-.ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-@media(max-width:900px){.ba-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);padding-bottom:10px;scrollbar-width:thin}.ba{flex:0 0 82%;scroll-snap-align:center;min-width:0}}
-.ba figure{display:grid;gap:12px}
-.ba-frame{--pos:50%;position:relative;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:#222;user-select:none;touch-action:auto}
+.ba-frame{--pos:50%;position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#222;user-select:none;touch-action:auto}
 .ba-layer{position:absolute;inset:0;display:flex;align-items:flex-end;padding:16px;font-size:12px;line-height:1.4;color:rgba(255,255,255,.85)}
 .ba-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .ba-layer small{background:rgba(15,27,61,.6);padding:6px 10px;border-radius:6px;max-width:80%}
@@ -179,11 +176,31 @@ header.top.solid{background:rgba(15,27,61,.94);backdrop-filter:blur(10px);box-sh
 .ba-handle::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;background:var(--navy);border:1.5px solid var(--gold);box-shadow:0 4px 16px rgba(0,0,0,.35);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A86A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E");background-size:24px;background-position:center;background-repeat:no-repeat}
 .ba-frame input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;pointer-events:none}
 .ba-grip{position:absolute;z-index:5;left:var(--pos);top:50%;width:64px;height:64px;transform:translate(-50%,-50%);touch-action:none;cursor:ew-resize;border-radius:50%}
-@media(hover:hover) and (pointer:fine){.ba-frame{cursor:ew-resize}}
 .ba-frame:focus-within .ba-handle::after{outline:2px solid var(--gold);outline-offset:3px}
-.ba figcaption{font-size:14px;color:rgba(247,242,234,.75)}
-.ba figcaption b{display:block;font:500 20px var(--display);color:var(--ivory)}
-.swipe-hint{font-size:13px;color:rgba(247,242,234,.6);margin-top:14px}
+/* glassy coverflow */
+.gc{position:relative;max-width:1100px;margin-inline:auto}
+.gc-stage{position:relative;height:var(--gc-h,560px);perspective:1100px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.gc-stage.drag{cursor:grabbing}
+.gc-stage:focus-visible{box-shadow:inset 0 0 0 2px var(--gold)}
+.gc-card{position:absolute;left:50%;top:50%;width:var(--gc-w,340px);padding:6px;border-radius:16px;border:1px solid rgba(201,168,106,.45);background:rgba(247,242,234,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);backface-visibility:hidden;will-change:transform,opacity;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .5s}
+.gc-card.jump{transition:none}
+.gc-card[data-active="true"]{border-color:rgba(201,168,106,.85)}
+.gc-card:not([data-active="true"]){cursor:pointer}
+.gc-card:not([data-active="true"]) .ba-grip,.gc-card:not([data-active="true"]) .ba-handle::after{pointer-events:none}
+.gc-card:not([data-active="true"]) .ba-handle::after{opacity:.55}
+.gc-card .ba-frame{background:#1a2347}
+.gc-shade{position:absolute;inset:6px;border-radius:10px;background:var(--navy);pointer-events:none;z-index:6;transition:opacity .5s}
+.gc-bottom{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:6px;text-align:center}
+.gc-title{font:500 clamp(22px,3vw,28px)/1.2 var(--display);color:var(--ivory)}
+.gc-sub{font-size:14px;color:rgba(247,242,234,.72);margin-top:2px}
+.gc-dock{display:inline-flex;align-items:center;gap:6px;padding:6px;border-radius:999px;border:1px solid rgba(201,168,106,.45);background:rgba(247,242,234,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.gc-dock button{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--gold);cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.gc-dock button:hover{background:rgba(201,168,106,.18)}
+.gc-dock button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.gc-dock button svg{width:22px;height:22px}
+.gc-pos{min-width:76px;text-align:center;font:600 14px var(--body);letter-spacing:.14em;color:var(--ivory);font-variant-numeric:tabular-nums}
+.swipe-hint{font-size:13px;color:rgba(247,242,234,.6);margin:14px auto 0;text-align:center;max-width:none}
+@media(prefers-reduced-motion:reduce){.gc-card,.gc-shade{transition:none}}
 
 /* why */
 .why-grid{display:grid;gap:clamp(32px,6vw,72px)}
@@ -396,10 +413,20 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
     <div class="sec-head rv">
       <h2 data-i18n="ba_h">See the difference for yourself</h2>
       <hr class="rule">
-      <p class="lede" data-i18n="ba_p">Drag the round handle on each photo. Every result here is a real client of mine, done with the cold ICE method.</p>
+      <p class="lede" data-i18n="ba_p">Every result here is a real client of mine, done with the cold ICE method.</p>
     </div>
-    <div class="ba-grid" id="baGrid"></div>
-    <p class="swipe-hint" data-i18n="ba_hint">Swipe the photo for more results. Drag the round handle to compare.</p>
+    <div class="gc" id="gc" role="region" aria-roledescription="carousel" aria-label="Before and after results">
+      <div class="gc-stage" id="gcStage" tabindex="0"></div>
+      <div class="gc-bottom">
+        <div><div class="gc-title" id="gcTitle" aria-live="polite"></div><div class="gc-sub" id="gcSub"></div></div>
+        <div class="gc-dock">
+          <button type="button" id="gcPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <span class="gc-pos" id="gcPos" aria-hidden="true"></span>
+          <button type="button" id="gcNext" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <p class="swipe-hint" data-i18n="ba_hint">Drag the photos sideways to browse. Drag the round handle to compare.</p>
     <div class="section-cta rv">
       <a class="btn btn-gold" href="#book" data-i18n="cta_book">Book a free consultation</a>
       <span data-i18n="ba_cta_note">Want this look? Let's plan yours.</span>
@@ -604,8 +631,8 @@ hero_lead:"Почувствуйте бесшовные, естественные
 offer:"Бесплатная консультация · подберём длину, объём и цвет под ваши волосы",
 ph_hero:"Место для видео: девушка с длинными блестящими волосами справа, без звука, цикл до 3 МБ.",
 t1:"Невидимые капсулы",t2:"Без нагрева ваших волос",t3:"100% славянские волосы",t4:"Носка 3–4 месяца",
-ba_h:"Посмотрите разницу своими глазами",ba_p:"Двигайте кружок на каждом фото. Все результаты здесь реальных клиенток, сделаны холодным методом ICE.",
-ba_hint:"Листайте фото вбок, чтобы увидеть другие работы. Тяните кружок, чтобы сравнить.",ba_cta_note:"Хотите так же? Спланируем ваш образ.",
+ba_h:"Посмотрите разницу своими глазами",ba_p:"Все результаты здесь реальных клиенток, сделаны холодным методом ICE.",
+ba_hint:"Листайте фото вбок, чтобы увидеть другие работы. Тяните кружок на фото, чтобы сравнить до и после.",ba_cta_note:"Хотите так же? Спланируем ваш образ.",
 why_h:"Почему ICE ощущается как ваши собственные волосы",
 why_p:"ICE — холодный метод. Каждую прядь я крепню крошечной невидимой капсулой, без нагрева и клея.",
 w1h:"Что это",w1p:"Холодное наращивание. Маленькая капсула держит прядь премиальных волос у корня. Горячие приборы не касаются ваших волос.",
@@ -674,31 +701,110 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
 /* ---------- before/after ---------- */
 const BA_LABELS={en:{b:"Before",a:"After",cap:n=>`Transformation ${n}`,detail:"ICE cold extensions",altb:n=>`Client hair before ICE extensions, result ${n}`,alta:n=>`Client hair after ICE extensions, result ${n}`},
                  ru:{b:"До",a:"После",cap:n=>`Преображение ${n}`,detail:"Холодное наращивание ICE",altb:n=>`Волосы клиентки до наращивания ICE, результат ${n}`,alta:n=>`Волосы клиентки после наращивания ICE, результат ${n}`}};
+const BA_N=6,baPos=Array(BA_N).fill(50);
+let gcIdx=0,gcDrag=0,gcLang='en';
+const gcStage=document.getElementById('gcStage'),gcTitle=document.getElementById('gcTitle'),gcSub=document.getElementById('gcSub'),gcPos=document.getElementById('gcPos');
+const gcPrev=document.getElementById('gcPrev'),gcNext=document.getElementById('gcNext');
+const gcDims=()=>{const w=Math.round(Math.min(340,gcStage.clientWidth*.72));return{w,step:w*.78}};
 function buildBA(l){
-  const L=BA_LABELS[l],g=document.getElementById('baGrid');
-  const saved=[...g.querySelectorAll('input')].map(i=>i.value);
-  g.innerHTML='';
-  for(let n=1;n<=6;n++){
-    const el=document.createElement('div');el.className='ba';
-    el.innerHTML=`<figure><div class="ba-frame" style="--pos:${saved[n-1]||50}%">
-      <div class="ba-layer ba-after"><img loading="lazy" decoding="async" src="img/ba-${n}-after.webp" alt="${L.alta(n)}"></div>
-      <div class="ba-layer ba-before"><img loading="lazy" decoding="async" src="img/ba-${n}-before.webp" alt="${L.altb(n)}"></div>
+  gcLang=l;const L=BA_LABELS[l];
+  gcStage.innerHTML='';
+  for(let n=1;n<=BA_N;n++){
+    const el=document.createElement('div');el.className='gc-card';el.dataset.i=n-1;
+    el.innerHTML=`<div class="ba-frame" style="--pos:${baPos[n-1]}%">
+      <div class="ba-layer ba-after"><img decoding="async" draggable="false" src="img/ba-${n}-after.webp" alt="${L.alta(n)}"></div>
+      <div class="ba-layer ba-before"><img decoding="async" draggable="false" src="img/ba-${n}-before.webp" alt="${L.altb(n)}"></div>
       <span class="ba-tag l">${L.b}</span><span class="ba-tag r">${L.a}</span>
       <div class="ba-handle"></div>
-      <input type="range" min="0" max="100" value="${saved[n-1]||50}" aria-label="${L.cap(n)}: ${L.b} / ${L.a}">
-      </div><figcaption><b>${L.cap(n)}</b>${L.detail}</figcaption></figure>`;
-    g.appendChild(el);
-  }
-  g.querySelectorAll('.ba-frame').forEach(f=>{
-    const r=f.querySelector('input');
-    const vt=()=>{r.setAttribute('aria-valuetext',`${r.value}% ${L.b}`);f.style.setProperty('--pos',r.value+'%')};r.addEventListener('input',vt);vt();
-    const grip=document.createElement('div');grip.className='ba-grip';grip.setAttribute('aria-hidden','true');f.appendChild(grip);
+      <input type="range" min="0" max="100" value="${baPos[n-1]}" aria-label="${L.cap(n)}: ${L.b} / ${L.a}" tabindex="-1">
+      <div class="ba-grip" aria-hidden="true"></div>
+    </div><div class="gc-shade"></div>`;
+    gcStage.appendChild(el);
+    const f=el.querySelector('.ba-frame'),r=f.querySelector('input'),grip=f.querySelector('.ba-grip');
+    const vt=()=>{baPos[n-1]=+r.value;r.setAttribute('aria-valuetext',`${r.value}% ${L.b}`);f.style.setProperty('--pos',r.value+'%')};
+    r.addEventListener('input',vt);vt();
     const move=x=>{const b=f.getBoundingClientRect();r.value=Math.min(100,Math.max(0,(x-b.left)/b.width*100));vt()};
-    const drag=e=>{e.preventDefault();const t=e.currentTarget;t.setPointerCapture(e.pointerId);move(e.clientX);const m=ev=>move(ev.clientX),u=()=>{t.removeEventListener('pointermove',m);t.removeEventListener('pointerup',u);t.removeEventListener('pointercancel',u)};t.addEventListener('pointermove',m);t.addEventListener('pointerup',u);t.addEventListener('pointercancel',u)};
-    grip.addEventListener('pointerdown',drag);
-    f.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.target!==grip)drag(e)});
-  });
+    grip.addEventListener('pointerdown',e=>{
+      if(el.dataset.active!=='true')return;
+      e.preventDefault();e.stopPropagation();grip.setPointerCapture(e.pointerId);move(e.clientX);
+      const m=ev=>move(ev.clientX),u=()=>{grip.removeEventListener('pointermove',m);grip.removeEventListener('pointerup',u);grip.removeEventListener('pointercancel',u)};
+      grip.addEventListener('pointermove',m);grip.addEventListener('pointerup',u);grip.addEventListener('pointercancel',u);
+    });
+    el._d=null;
+  }
+  gcRender(true);
 }
+function gcRender(instant){
+  const L=BA_LABELS[gcLang],{w,step}=gcDims(),cards=gcStage.children;
+  gcStage.style.setProperty('--gc-w',w+'px');
+  gcStage.style.setProperty('--gc-h',Math.round(w*4/3+70)+'px');
+  for(let i=0;i<cards.length;i++){
+    const c=cards[i];
+    let base=i-gcIdx;base=((base%BA_N)+BA_N+BA_N/2)%BA_N-BA_N/2;if(base===-BA_N/2)base=BA_N/2;
+    const d=base+gcDrag,ad=Math.abs(d),act=Math.round(base)===0;
+    const jump=instant||(c._d!==null&&Math.abs(base-c._d)>3);
+    c._d=base;
+    c.classList.toggle('jump',jump);
+    const rot=Math.max(-42,Math.min(42,d*30)),z=Math.min(ad,3);
+    c.style.transform=`translate(-50%,-50%) translate3d(${d*step}px,0,${-z*130}px) rotateY(${-rot}deg) scale(${1-z*.08})`;
+    c.style.opacity=ad>2.2?0:1;
+    c.style.pointerEvents=ad>2.2?'none':'auto';
+    c.style.zIndex=10-Math.round(ad);
+    c.dataset.active=act;
+    c.setAttribute('aria-hidden',act?'false':'true');
+    c.querySelector('input').tabIndex=act?0:-1;
+    c.querySelector('.gc-shade').style.opacity=Math.min(ad,2)*.19;
+    if(jump){void c.offsetWidth;c.classList.remove('jump')}
+  }
+  gcTitle.textContent=L.cap(gcIdx+1);gcSub.textContent=L.detail;
+  gcPos.textContent=String(gcIdx+1).padStart(2,'0')+' / '+String(BA_N).padStart(2,'0');
+  gcPrev.setAttribute('aria-label',gcLang==='ru'?'Назад':'Previous');gcNext.setAttribute('aria-label',gcLang==='ru'?'Вперёд':'Next');
+  document.getElementById('gc').setAttribute('aria-label',gcLang==='ru'?'Результаты до и после':'Before and after results');
+}
+const gcGo=n=>{gcIdx=((n%BA_N)+BA_N)%BA_N;gcDrag=0;gcRender()};
+gcPrev.onclick=()=>gcGo(gcIdx-1);gcNext.onclick=()=>gcGo(gcIdx+1);
+gcStage.addEventListener('keydown',e=>{
+  if(e.target.matches('input[type=range]'))return;
+  if(e.key==='ArrowLeft'){e.preventDefault();gcGo(gcIdx-1)}
+  else if(e.key==='ArrowRight'){e.preventDefault();gcGo(gcIdx+1)}
+  else if(e.key==='Home'){e.preventDefault();gcGo(0)}
+  else if(e.key==='End'){e.preventDefault();gcGo(BA_N-1)}
+});
+/* drag / swipe on the stage */
+let gcG=null,gcSuppress=0;
+gcStage.addEventListener('pointerdown',e=>{
+  if(e.button>0)return;
+  gcG={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),lx:e.clientX,lt:performance.now(),v:0,on:false,dead:false,target:e.target};
+});
+gcStage.addEventListener('pointermove',e=>{
+  const g=gcG;if(!g||g.id!==e.pointerId||g.dead)return;
+  const dx=e.clientX-g.x,dy=e.clientY-g.y;
+  if(!g.on){
+    if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){g.dead=true;return}
+    if(Math.abs(dx)<=8)return;
+    g.on=true;gcStage.setPointerCapture(e.pointerId);gcStage.classList.add('drag');
+  }
+  const now=performance.now();g.v=(e.clientX-g.lx)/Math.max(1,now-g.lt);g.lx=e.clientX;g.lt=now;
+  gcDrag=Math.max(-1.2,Math.min(1.2,dx/gcDims().step));
+  gcRender();
+});
+const gcEnd=e=>{
+  const g=gcG;if(!g||g.id!==e.pointerId)return;gcG=null;
+  gcStage.classList.remove('drag');
+  if(!g.on)return;
+  gcSuppress=performance.now()+300;
+  const dx=e.clientX-g.x,{w}=gcDims(),th=Math.min(55,w*.18);
+  let dir=0;if(dx<=-th||g.v<-.35)dir=1;else if(dx>=th||g.v>.35)dir=-1;
+  gcGo(gcIdx+dir);
+};
+gcStage.addEventListener('pointerup',gcEnd);
+gcStage.addEventListener('pointercancel',e=>{if(gcG&&gcG.id===e.pointerId){gcG=null;gcStage.classList.remove('drag');gcDrag=0;gcRender()}});
+gcStage.addEventListener('click',e=>{
+  if(performance.now()<gcSuppress)return;
+  const c=e.target.closest('.gc-card');
+  if(c&&c.dataset.active!=='true')gcGo(+c.dataset.i);
+});
+let gcRz;addEventListener('resize',()=>{clearTimeout(gcRz);gcRz=setTimeout(()=>gcRender(true),80)});
 
 /* ---------- carousel ---------- */
 const car=document.getElementById('car');
