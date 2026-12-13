@@ -608,7 +608,7 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
       </div>
     </div>
     <form id="form" class="rv bk-form" novalidate>
-      <p class="bk-note" data-i18n="f_note">Pick a day that suits you and leave your phone number. I will call to confirm the time.</p>
+      <p class="bk-note" data-i18n="f_note">Choose a preferred date and leave your details. This is a request, not a final booking: we will contact you to confirm the date and time.</p>
       <label for="f-name"><span data-i18n="f_name">Your name</span><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Anna"></label>
       <label for="f-date"><span data-i18n="f_date">Preferred date</span><input id="f-date" name="date" type="date" required></label>
       <label for="f-phone"><span data-i18n="f_phone">Your phone</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+1 (___) ___-____"></label>
@@ -705,7 +705,7 @@ q4:"Как часто нужна коррекция?",a4:"Волосы отра�
 q5:"Можно ли плавать, ходить в зал и пользоваться утюжком?",a5:"Да, со простыми правилами. После хлорки или соли промойте и просушите волосы, на тренировке собирайте их, а горячие приборы держите подальше от капсул. Всё объясню на приёме.",
 q6:"Как за этим ухаживать?",a6:"Расчёсывайте мягкой щёткой от кончиков вверх, используйте бессульфатные средства и не наносите кондиционер на корни. Вы получите короткую памятку по уходу.",
 faq_cta_note:"Остались вопросы? Спросите на консультации.",
-f_h:"Запишитесь на <em>бесплатную консультацию</em>",f_p:"Подберём длину, объём и цвет под ваши волосы. Без давления и обязательств.",dm:"Написать в Instagram",f_or:"Удобнее в мессенджере? Напишите мне:",f_note:"Выберите удобный день и оставьте телефон. Я перезвоню, чтобы подтвердить время.",f_name:"Ваше имя",f_date:"Желаемая дата",f_phone:"Ваш телефон",f_send:"Отправить заявку",
+f_h:"Запишитесь на <em>бесплатную консультацию</em>",f_p:"Подберём длину, объём и цвет под ваши волосы. Без давления и обязательств.",dm:"Написать в Instagram",f_or:"Удобнее в мессенджере? Напишите мне:",f_note:"Выберите желаемую дату и оставьте контакты. Это заявка, а не окончательная запись: с вами свяжутся, чтобы подтвердить дату и время.",f_name:"Ваше имя",f_date:"Желаемая дата",f_phone:"Ваш телефон",f_send:"Отправить заявку",
 
 ft_visit:"Приходите в студию",map:"Шипсхед-Бей, Бруклин",map_open:"Открыть в Google Maps"
 };
@@ -907,8 +907,8 @@ const FORM_EMAIL=""; // <- put the e-mail that should receive requests, e.g. "na
   const d=f.date,msg=document.getElementById('msg'),btn=document.getElementById('f-send');
   const pad=n=>String(n).padStart(2,'0'),now=new Date();
   d.min=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
-  const T={en:{noname:'Please enter your name.',bad:'Please choose a date and enter a phone number with area code (10 digits).',past:'Please choose a date that is today or later.',off:'The form is not connected yet. Please message us on Instagram or WhatsApp.',ok:'Thank you! Your request is sent. I will call you soon to confirm.',err:'Could not send. Please try again or message us on Instagram.',wait:'Sending…',loc:'en-US'},
-           ru:{noname:'Введите ваше имя.',bad:'Выберите дату и введите телефон с кодом (10 цифр).',past:'Выберите сегодняшнюю или более позднюю дату.',off:'Форма пока не подключена. Напишите нам в Instagram или WhatsApp.',ok:'Спасибо! Заявка отправлена. Я скоро перезвоню, чтобы подтвердить.',err:'Не удалось отправить. Попробуйте ещё раз или напишите в Instagram.',wait:'Отправляем…',loc:'ru-RU'}};
+  const T={en:{noname:'Please enter your name.',bad:'Please choose a date and enter a phone number with area code (10 digits).',past:'Please choose a date that is today or later.',off:'The form is not connected yet. Please message us on Instagram or WhatsApp.',ok:'Thank you! Your request is sent. We will contact you to confirm the date and time.',err:'Could not send. Please try again or message us on Instagram.',wait:'Sending…',loc:'en-US'},
+           ru:{noname:'Введите ваше имя.',bad:'Выберите дату и введите телефон с кодом (10 цифр).',past:'Выберите сегодняшнюю или более позднюю дату.',off:'Форма пока не подключена. Напишите нам в Instagram или WhatsApp.',ok:'Спасибо! Заявка отправлена. С вами свяжутся, чтобы подтвердить дату и время.',err:'Не удалось отправить. Попробуйте ещё раз или напишите в Instagram.',wait:'Отправляем…',loc:'ru-RU'}};
   f.addEventListener('submit',async e=>{
     e.preventDefault();
     const L=T[document.documentElement.lang==='ru'?'ru':'en'];
