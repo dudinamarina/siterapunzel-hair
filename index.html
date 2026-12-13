@@ -172,6 +172,9 @@ header.top.solid{background:rgba(15,27,61,.94);backdrop-filter:blur(10px);box-sh
 .ba-frame input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;pointer-events:none}
 .ba-grip{position:absolute;z-index:5;left:var(--pos);top:50%;width:64px;height:64px;transform:translate(-50%,-50%);touch-action:none;cursor:ew-resize;border-radius:50%}
 .ba-frame:focus-within .ba-handle::after{outline:2px solid var(--gold);outline-offset:3px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:100;max-width:min(92vw,440px);transform:translate(-50%,24px);opacity:0;pointer-events:none;background:var(--navy);color:var(--ivory);border:1px solid var(--gold);border-radius:14px;padding:14px 18px;font-size:15px;line-height:1.45;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.4);transition:opacity .35s,transform .35s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast b{display:block;color:var(--gold);font-weight:600;margin-bottom:2px}
 /* glassy coverflow */
 .gc{position:relative;max-width:1100px;margin-inline:auto}
 .gc-stage{position:relative;height:var(--gc-h,560px);perspective:1100px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -569,6 +572,7 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
   </div>
 </section>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- 11. FOOTER -->
 <footer>
@@ -815,6 +819,24 @@ setTimeout(()=>rvs.forEach(el=>el.classList.remove('pre')),4000); // safety: nev
     else if(seen)stop();
   }),{threshold:.35}).observe(st);
   setTimeout(()=>st.classList.add('go'),5000);
+})();
+
+
+/* Instagram DM: Instagram cannot prefill a message from a link, so copy the text to the clipboard */
+(()=>{
+  const T={en:{hi:"Hello! I'd like to book a free consultation for ICE hair extensions.",vol:v=>` I'm interested in ${v}.`,t:"Message copied",s:"Paste it into the Instagram chat and send."},
+           ru:{hi:"Здравствуйте! Хочу записаться на бесплатную консультацию по наращиванию волос ICE.",vol:v=>` Меня интересует ${v}.`,t:"Сообщение скопировано",s:"Вставьте его в чат Instagram и отправьте."}};
+  const toast=document.getElementById('toast');let tt;
+  const copy=async txt=>{try{await navigator.clipboard.writeText(txt);return true}catch(_){
+    try{const a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}};
+  document.addEventListener('click',async e=>{
+    const a=e.target.closest('a[href^="https://ig.me/"]');if(!a)return;
+    const l=document.documentElement.lang==='ru'?'ru':'en',D=T[l];
+    const card=a.closest('.vol'),h=card&&card.querySelector('h3');
+    const ok=await copy(D.hi+(h?D.vol(h.textContent.trim()):''));
+    if(!ok)return;
+    toast.innerHTML=`<b>${D.t}</b>${D.s}`;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),6000);
+  });
 })();
 
 /* hero video: still frame for reduced motion */
