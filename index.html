@@ -336,7 +336,14 @@ details p{padding:0 44px 26px 0;color:var(--muted)}
 .final{background:var(--navy);color:var(--ivory);overflow:hidden}
 .final::before{content:"";position:absolute;right:-12%;top:-20%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(201,168,106,.22),transparent 65%);pointer-events:none}
 .final-grid{display:grid;gap:clamp(30px,6vw,70px);position:relative}
-.final-grid{text-align:center;justify-items:center}.final-grid .rule{margin-inline:auto}.final-grid .lede{margin-inline:auto}.alt-cta{justify-content:center}.btn-ig{display:inline-flex;align-items:center;gap:10px;padding-inline:30px}
+.btn-ig{display:inline-flex;align-items:center;gap:10px;padding-inline:26px}
+@media(min-width:900px){.final-grid{grid-template-columns:1fr 1fr;align-items:center}}
+.bk-form{display:grid;gap:18px;padding:clamp(22px,3vw,34px);border:1px solid rgba(201,168,106,.45);border-radius:16px;background:rgba(247,242,234,.06);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.bk-note{font-size:15px;color:rgba(247,242,234,.8)}
+input[type=date]{width:100%;min-height:52px;border-radius:6px;border:1px solid rgba(247,242,234,.3);background:rgba(15,27,61,.6);color:var(--ivory);font:500 16px var(--body);padding:0 16px;color-scheme:dark;-webkit-appearance:none;appearance:none}
+input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;filter:invert(.75) sepia(.6) saturate(2.2) hue-rotate(5deg);opacity:.9}
+input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bk-form .btn{width:100%;justify-content:center}
 form{display:grid;gap:16px;background:rgba(247,242,234,.06);border:1px solid rgba(201,168,106,.5);padding:clamp(22px,4vw,36px);border-radius:8px}
 label{display:grid;gap:7px;font-size:14px;color:rgba(247,242,234,.85)}
 input[type=text],input[type=tel],select{width:100%;min-height:52px;border-radius:6px;border:1px solid rgba(247,242,234,.3);background:rgba(15,27,61,.6);color:var(--ivory);font:500 16px var(--body);padding:0 16px}
@@ -595,10 +602,19 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
       <h2 data-i18n="f_h">Book a <em>free consultation</em></h2>
       <hr class="rule">
       <p class="lede" data-i18n="f_p">We'll match length, volume and color to your hair. No pressure, no obligation.</p>
-      <div class="alt-cta" style="margin-top:28px">
-        <a class="btn btn-gold btn-ig" href="https://ig.me/m/rapunzel.iceextension" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span data-i18n="dm">Message me on Instagram</span></a>
+      <p class="fine or-msg" data-i18n="f_or" style="margin-top:28px">Prefer to chat? Message me directly:</p>
+      <div class="alt-cta" style="margin-top:12px">
+        <a class="btn btn-line btn-ig" href="https://ig.me/m/rapunzel.iceextension" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span data-i18n="dm">Message me on Instagram</span></a>
       </div>
     </div>
+    <form id="form" class="rv bk-form" novalidate>
+      <p class="bk-note" data-i18n="f_note">Pick a day that suits you and leave your phone number. I will call to confirm the time.</p>
+      <label for="f-date"><span data-i18n="f_date">Preferred date</span><input id="f-date" name="date" type="date" required></label>
+      <label for="f-phone"><span data-i18n="f_phone">Your phone</span><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+1 (___) ___-____"></label>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;opacity:0">
+      <button class="btn btn-gold" type="submit" id="f-send" data-i18n="f_send">Send request</button>
+      <p class="form-msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 </main>
@@ -688,7 +704,7 @@ q4:"Как часто нужна коррекция?",a4:"Волосы отра�
 q5:"Можно ли плавать, ходить в зал и пользоваться утюжком?",a5:"Да, со простыми правилами. После хлорки или соли промойте и просушите волосы, на тренировке собирайте их, а горячие приборы держите подальше от капсул. Всё объясню на приёме.",
 q6:"Как за этим ухаживать?",a6:"Расчёсывайте мягкой щёткой от кончиков вверх, используйте бессульфатные средства и не наносите кондиционер на корни. Вы получите короткую памятку по уходу.",
 faq_cta_note:"Остались вопросы? Спросите на консультации.",
-f_h:"Запишитесь на <em>бесплатную консультацию</em>",f_p:"Подберём длину, объём и цвет под ваши волосы. Без давления и обязательств.",dm:"Написать в Instagram",
+f_h:"Запишитесь на <em>бесплатную консультацию</em>",f_p:"Подберём длину, объём и цвет под ваши волосы. Без давления и обязательств.",dm:"Написать в Instagram",f_or:"Удобнее в мессенджере? Напишите мне:",f_note:"Выберите удобный день и оставьте телефон. Я перезвоню, чтобы подтвердить время.",f_date:"Желаемая дата",f_phone:"Ваш телефон",f_send:"Отправить заявку",
 
 ft_visit:"Приходите в студию",map:"Шипсхед-Бей, Бруклин",map_open:"Открыть в Google Maps"
 };
@@ -880,6 +896,39 @@ setTimeout(()=>rvs.forEach(el=>el.classList.remove('pre')),4000); // safety: nev
   const upd=()=>bt.classList.toggle('show',scrollY>innerHeight*.9);
   addEventListener('scroll',upd,{passive:true});upd();
   bt.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+})();
+
+
+/* booking form: sends date + phone by e-mail through FormSubmit (https://formsubmit.co) */
+const FORM_EMAIL=""; // <- put the e-mail that should receive requests, e.g. "name@example.com"
+(()=>{
+  const f=document.getElementById('form');if(!f)return;
+  const d=f.date,msg=document.getElementById('msg'),btn=document.getElementById('f-send');
+  const pad=n=>String(n).padStart(2,'0'),now=new Date();
+  d.min=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+  const T={en:{bad:'Please choose a date and enter a phone number with area code (10 digits).',past:'Please choose a date that is today or later.',off:'The form is not connected yet. Please message us on Instagram or WhatsApp.',ok:'Thank you! Your request is sent. I will call you soon to confirm.',err:'Could not send. Please try again or message us on Instagram.',wait:'Sending…',loc:'en-US'},
+           ru:{bad:'Выберите дату и введите телефон с кодом (10 цифр).',past:'Выберите сегодняшнюю или более позднюю дату.',off:'Форма пока не подключена. Напишите нам в Instagram или WhatsApp.',ok:'Спасибо! Заявка отправлена. Я скоро перезвоню, чтобы подтвердить.',err:'Не удалось отправить. Попробуйте ещё раз или напишите в Instagram.',wait:'Отправляем…',loc:'ru-RU'}};
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const L=T[document.documentElement.lang==='ru'?'ru':'en'];
+    const phone=f.phone.value.trim(),digits=phone.replace(/\D/g,'');
+    if(!d.value||digits.length<10){msg.textContent=L.bad;return}
+    if(d.value<d.min){msg.textContent=L.past;return}
+    if(f._honey.value)return;
+    if(!FORM_EMAIL){msg.textContent=L.off;return}
+    const [y,m,dd]=d.value.split('-').map(Number);
+    const pretty=new Date(y,m-1,dd).toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    btn.disabled=true;msg.textContent=L.wait;
+    try{
+      const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(FORM_EMAIL),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({_subject:'New booking request: '+pretty,_template:'table',_captcha:'false',_honey:'',
+          'Preferred date':pretty,'Phone':phone,'Site language':document.documentElement.lang})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||j.success==='false')throw 0;
+      msg.textContent=L.ok;f.reset();
+    }catch(_){msg.textContent=L.err}
+    btn.disabled=false;
+  });
 })();
 
 /* hero video: still frame for reduced motion */
