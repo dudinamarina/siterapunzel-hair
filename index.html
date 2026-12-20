@@ -321,8 +321,9 @@ tr:last-child th,tr:last-child td{border-bottom:0}
 .about-sec[data-tab="1"] .about-bg{transform:scale(1.05) translateX(-1.5%)}
 .about-sec[data-tab="2"] .about-bg{transform:scale(1.1) translate(1%,-1%);object-position:50% 6%}
 .about-sec[data-tab="3"] .about-bg{transform:scale(1.04) translateX(1.5%)}
-.ab-badge{display:inline-flex;align-items:baseline;gap:8px;justify-self:start;border:1px solid var(--gold-deep);border-radius:999px;padding:5px 16px 5px 12px;font-size:13px;letter-spacing:.04em;color:var(--gold-deep);background:rgba(247,242,234,.6)}
-.ab-badge b{font:italic 500 24px/1 var(--display)}
+.ab-badge{display:inline-flex;align-items:center;gap:12px;justify-self:start;font-size:15px;line-height:1.25;letter-spacing:.03em;color:var(--gold-deep)}
+.ab-badge b{font:italic 500 clamp(64px,9vw,88px)/.9 var(--display);color:var(--gold-deep)}
+.ab-badge span{max-width:9ch}
 .about-sec .story h2{font-size:clamp(34px,5vw,54px)}
 .ab-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gutter)*-1);padding:4px var(--gutter);scroll-snap-type:x proximity}
 .ab-tabs::-webkit-scrollbar{display:none}
