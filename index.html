@@ -317,6 +317,33 @@ tr:last-child th,tr:last-child td{border-bottom:0}
 .about-bg{position:absolute;z-index:-1;top:0;right:0;bottom:0;width:64%;height:100%;object-fit:cover;object-position:50% 12%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 42%);mask-image:linear-gradient(90deg,transparent 0,#000 42%)}
 .about-sec .about{grid-template-columns:minmax(0,540px)}
 @media(max-width:899px){.about-bg{width:100%;height:400px;bottom:auto;object-position:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}.about-sec{padding-top:405px}}
+.about-bg{transform-origin:75% 22%;transition:transform 1.6s cubic-bezier(.22,1,.36,1),object-position 1.6s}
+.about-sec[data-tab="1"] .about-bg{transform:scale(1.05) translateX(-1.5%)}
+.about-sec[data-tab="2"] .about-bg{transform:scale(1.1) translate(1%,-1%);object-position:50% 6%}
+.about-sec[data-tab="3"] .about-bg{transform:scale(1.04) translateX(1.5%)}
+.ab-badge{display:inline-flex;align-items:baseline;gap:8px;justify-self:start;border:1px solid var(--gold-deep);border-radius:999px;padding:5px 16px 5px 12px;font-size:13px;letter-spacing:.04em;color:var(--gold-deep);background:rgba(247,242,234,.6)}
+.ab-badge b{font:italic 500 24px/1 var(--display)}
+.about-sec .story h2{font-size:clamp(34px,5vw,54px)}
+.ab-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gutter)*-1);padding:4px var(--gutter);scroll-snap-type:x proximity}
+.ab-tabs::-webkit-scrollbar{display:none}
+@media(min-width:900px){.ab-tabs{margin-inline:0;padding-inline:0;flex-wrap:wrap;overflow:visible}}
+.ab-tab{position:relative;flex:none;scroll-snap-align:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--gold-deep);background:rgba(247,242,234,.7);color:var(--navy);font:600 14px var(--body);cursor:pointer;overflow:hidden;transition:background .3s,color .3s,transform .2s}
+.ab-tab:hover{transform:translateY(-1px)}
+.ab-tab:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
+.ab-tab[aria-selected="true"]{background:var(--navy);color:var(--ivory);border-color:var(--navy)}
+.ab-tab::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:0 50%}
+.ab-tabs.auto .ab-tab[aria-selected="true"]::after{animation:abfill 11s linear forwards}
+.ab-tabs.paused .ab-tab[aria-selected="true"]::after{animation-play-state:paused}
+@keyframes abfill{to{transform:scaleX(1)}}
+.ab-stage{display:grid;touch-action:pan-y;padding:20px 22px;border:1px solid rgba(15,27,61,.14);border-radius:14px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 14px 40px rgba(15,27,61,.08)}
+.ab-panel{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .5s,transform .6s cubic-bezier(.22,1,.36,1),visibility 0s .5s}
+.ab-panel.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.about-sec .story .ab-panel p{color:var(--ink);font-size:17px;line-height:1.7}
+.hl{font-style:normal;font-weight:600;color:var(--navy);background:linear-gradient(transparent 62%,rgba(201,168,106,.45) 0);padding:0 2px;background-size:0 100%;background-repeat:no-repeat;transition:background-size .9s .25s}
+.ab-panel.on .hl{background-size:100% 100%}
+.about-sec .story .ab-tag{font:italic 500 clamp(22px,2.6vw,28px)/1.3 var(--display);color:var(--navy);margin-top:6px}
+.ab-tag em{color:var(--gold-deep)}
+@media(prefers-reduced-motion:reduce){.about-bg,.ab-panel,.hl{transition:none}.ab-tabs.auto .ab-tab::after{animation:none}}
 .about-sec .story p{color:var(--muted)}
 .about-sec .story{gap:12px}
 .about-sec .certs span{color:var(--muted);border-color:var(--gold-deep)}
@@ -443,14 +470,26 @@ footer ul{list-style:none;display:grid;gap:6px;font-size:15px}
 </div>
 
 <!-- ABOUT (moved to the top) -->
-<section class="alt about-sec" id="about">
+<section class="alt about-sec" id="about" data-tab="0">
   <img class="about-bg" loading="lazy" decoding="async" src="img/about-elen.webp" width="900" height="1125" alt="Elen, hair extension specialist at Rapunzel Hair, Brooklyn">
   <div class="wrap about">
     <div class="story rv">
-      <h2 data-i18n="ab_h">About me</h2>
+      <span class="ab-badge"><b>6+</b> <span data-i18n="ab_badge">years as a hair stylist</span></span>
+      <h2 data-i18n="ab_h">Hi, I'm Elen</h2>
       <hr class="rule">
-      <p data-i18n="ab_p1">I started Rapunzel Hair because I wanted every woman to have long, thick hair without worrying that anyone could tell, or that her own hair would pay for it.</p>
-      <p data-i18n="ab_p2">That's why I work with the cold ICE method and the smallest invisible capsules. I take my time. Every head is different, and I never rush a color match.</p>
+      <div class="ab-tabs auto" role="tablist" aria-label="About Elen" id="abTabs">
+        <button type="button" class="ab-tab" role="tab" id="abt0" aria-controls="abp0" aria-selected="true"><span data-i18n="ab_t1">My approach</span></button>
+        <button type="button" class="ab-tab" role="tab" id="abt1" aria-controls="abp1" aria-selected="false" tabindex="-1"><span data-i18n="ab_t2">Why ICE</span></button>
+        <button type="button" class="ab-tab" role="tab" id="abt2" aria-controls="abp2" aria-selected="false" tabindex="-1"><span data-i18n="ab_t3">Premium hair</span></button>
+        <button type="button" class="ab-tab" role="tab" id="abt3" aria-controls="abp3" aria-selected="false" tabindex="-1"><span data-i18n="ab_t4">My studio</span></button>
+      </div>
+      <div class="ab-stage" id="abStage">
+        <div class="ab-panel on" role="tabpanel" id="abp0" aria-labelledby="abt0"><p data-i18n="ab_p1">For more than 6 years I've worked as a hair stylist, and that's where my approach to extensions comes from. I don't just add length. I look at your face shape, your haircut, your color and the way you style your hair every day, and I create <em class="hl">a result that suits you, not a template.</em></p></div>
+        <div class="ab-panel" role="tabpanel" id="abp1" aria-labelledby="abt1"><p data-i18n="ab_p2">Over the years I've tried many extension methods and saw their downsides: heavy bonds, visible attachments, damage from heat. That's why I chose the ICE cold method. The capsules are small, flat and color-matched, and <em class="hl">no heat touches your own hair during application.</em> My clients call them invisible, and to me that's the best compliment.</p></div>
+        <div class="ab-panel" role="tabpanel" id="abp2" aria-labelledby="abt2"><p data-i18n="ab_p3">I work only with <em class="hl">100% premium Slavic hair,</em> because quality hair is the difference between “extensions” and “my hair, just longer and thicker.” As a stylist I also do the finishing touches: cut-and-blend, toning and styling, so you leave the studio fully ready, not “almost.”</p></div>
+        <div class="ab-panel" role="tabpanel" id="abp3" aria-labelledby="abt3"><p data-i18n="ab_p4">My studio is in Sheepshead Bay, Brooklyn. Every new client starts with a <em class="hl">free consultation:</em> we'll talk about the length and volume you dream of, match the color and choose the right package together.</p></div>
+      </div>
+      <p class="ab-tag"><span data-i18n="ab_tag">Your hair, only better. <em>That's my magic.</em> ✦</span></p>
       <div class="sig">Elen</div>
       <div class="cta-row" style="margin-top:6px"><a class="btn btn-gold" href="https://ig.me/m/rapunzel.iceextension" target="_blank" rel="noopener" data-i18n="cta_meet">Meet me at a free consultation</a></div>
     </div>
@@ -695,8 +734,12 @@ s4h:"Уход и коррекции",s4p:"Вы получаете рекомен
 cta_start:"Начать с первого шага",
 
 
-ab_h:"Обо мне",ab_p1:"Я создала Rapunzel Hair, чтобы у каждой женщины были длинные густые волосы, и чтобы не нужно было переживать, что это заметно или что пострадают свои волосы.",
-ab_p2:"Поэтому я работаю холодным методом ICE и самыми маленькими невидимыми капсулами. Я не спешу. Каждая голова особенная, и подбор цвета я никогда не тороплю.",
+ab_h:"Привет, я Элен",ab_badge:"лет работаю стилистом",ab_t1:"Мой подход",ab_t2:"Почему ICE",ab_t3:"Волосы премиум",ab_t4:"Моя студия",
+ab_p1:"Больше 6 лет я работаю стилистом-парикмахером, и именно оттуда идёт мой подход к наращиванию. Я не просто добавляю длину. Я смотрю на форму вашего лица, стрижку, цвет и то, как вы укладываете волосы каждый день, и создаю <em class=\"hl\">результат, который подходит именно вам, а не шаблон.</em>",
+ab_p2:"За годы я попробовала много методов наращивания и увидела их минусы: тяжёлые крепления, заметные места фиксации, повреждения от нагрева. Поэтому я выбрала холодный метод ICE. Капсулы маленькие, плоские и подобраны по цвету, а <em class=\"hl\">нагрев не касается ваших собственных волос при наращивании.</em> Клиентки называют их невидимыми, и для меня это лучший комплимент.",
+ab_p3:"Я работаю только со <em class=\"hl\">100% премиальными славянскими волосами,</em> ведь именно качество волос отличает «наращивание» от «моих волос, просто длиннее и гуще». Как стилист я делаю и финальные штрихи: стрижку и сведение с вашими волосами, тонирование и укладку, чтобы вы уходили из студии полностью готовой, а не «почти».",
+ab_p4:"Моя студия находится в Шипсхед-Бей, Бруклин. Каждая новая клиентка начинает с <em class=\"hl\">бесплатной консультации:</em> мы поговорим о длине и объёме вашей мечты, подберём цвет и вместе выберем подходящий пакет.",
+ab_tag:"Ваши волосы, только лучше. <em>В этом моя магия.</em> ✦",
 
 
 mk_h:"Причёски и макияж",mk_p:"Готовитесь к событию? Я также делаю укладки и макияж. Смотрите портфолио:",cta_meet:"Познакомимся на бесплатной консультации",
@@ -935,6 +978,41 @@ const FORM_EMAIL=""; // <- put the e-mail that should receive requests, e.g. "na
     }catch(_){msg.textContent=L.err}
     btn.disabled=false;
   });
+})();
+
+
+/* about me: interactive tabs (auto-advance with progress, swipe, arrows, photo shift) */
+(()=>{
+  const sec=document.getElementById('about'),list=document.getElementById('abTabs'),stage=document.getElementById('abStage');if(!sec||!list)return;
+  const tabs=[...list.querySelectorAll('.ab-tab')],panels=[...stage.querySelectorAll('.ab-panel')],n=tabs.length;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur=0;
+  if(reduce)list.classList.remove('auto');
+  const show=(i,user)=>{
+    cur=(i+n)%n;
+    tabs.forEach((t,k)=>{t.setAttribute('aria-selected',String(k===cur));t.tabIndex=k===cur?0:-1});
+    panels.forEach((p,k)=>p.classList.toggle('on',k===cur));
+    sec.dataset.tab=cur;
+    if(user)list.classList.remove('auto');
+    const t=tabs[cur];list.scrollTo({left:t.offsetLeft-(list.clientWidth-t.offsetWidth)/2,behavior:reduce?'auto':'smooth'});
+  };
+  tabs.forEach((t,k)=>t.addEventListener('click',()=>show(k,true)));
+  list.addEventListener('keydown',e=>{
+    const m={ArrowRight:cur+1,ArrowLeft:cur-1,Home:0,End:n-1}[e.key];
+    if(m===undefined)return;e.preventDefault();show(m,true);tabs[cur].focus();
+  });
+  list.addEventListener('animationend',e=>{if(e.animationName==='abfill'&&list.classList.contains('auto'))show(cur+1,false)});
+  /* pause while hovered / focused / off-screen */
+  const pause=on=>list.classList.toggle('paused',on);
+  let hov=false,inv=true;const sync=()=>pause(hov||!inv);
+  sec.addEventListener('mouseenter',()=>{hov=true;sync()});sec.addEventListener('mouseleave',()=>{hov=false;sync()});
+  sec.addEventListener('focusin',()=>{hov=true;sync()});sec.addEventListener('focusout',()=>{hov=false;sync()});
+  if('IntersectionObserver' in window){inv=false;sync();new IntersectionObserver(es=>{inv=es[0].isIntersecting;sync()},{threshold:.35}).observe(sec)}
+  /* swipe the text card */
+  let sx=null,sy=0;
+  stage.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY});
+  stage.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(cur+(dx<0?1:-1),true)});
+  stage.addEventListener('pointercancel',()=>{sx=null});
 })();
 
 /* hero video: still frame for reduced motion */
